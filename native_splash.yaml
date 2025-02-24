@@ -1,0 +1,12 @@
+flutter_native_splash:
+  android: true
+  ios: true
+  web: false
+
+  color: "#FFFFFF"  # Màu nền, nên khớp với màu nền app
+  image: "assets/images/Logo_2048.png"
+
+  android_12:
+    image: "assets/images/Logo_2048.png"
+    icon_background_color: "#FFFFFF"  # Đảm bảo màu nền đồng bộ
+    fullscreen: true

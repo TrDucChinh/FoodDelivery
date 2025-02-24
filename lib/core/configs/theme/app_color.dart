@@ -1,0 +1,12 @@
+import 'package:flutter/widgets.dart';
+
+class AppColors {
+  static const primary = Color(0xFFFF7622);
+  static const lightBackground = Color(0xFFFFFFFF);
+  static const darkBackground = Color(0xFF121223);
+  static const grey = Color(0xFF676767);
+  static const darkGrey = Color(0xFF181C2E);
+  static const lightGrey = Color(0xFFECF0F4);
+  static const green = Color(0xFF059C6A);
+  static const red = Color(0xFFFF0000);
+}
