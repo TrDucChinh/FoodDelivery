@@ -9,4 +9,6 @@ class AppColors {
   static const lightGrey = Color(0xFFECF0F4);
   static const green = Color(0xFF059C6A);
   static const red = Color(0xFFFF0000);
+  static const textColor= Color(0xFF32343E);
+  static const searchBackground = Color(0xFFF6F6F6);
 }

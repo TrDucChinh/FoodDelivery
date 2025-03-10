@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:food_delivery_app/commom/ultis/validate.dart';
 import 'package:food_delivery_app/commom/widgets/app_bar.dart';
+import 'package:food_delivery_app/commom/widgets/custom_span_text.dart';
+import 'package:food_delivery_app/commom/widgets/custom_textformfield.dart';
 import 'package:food_delivery_app/core/configs/theme/app_color.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -14,13 +17,52 @@ class _RegisterPageState extends State<RegisterPage> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
+  final FocusNode _name = FocusNode();
+  final FocusNode _email = FocusNode();
+  final FocusNode _pas = FocusNode();
+  final FocusNode _conPas = FocusNode();
+
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    _name.dispose();
+    _email.dispose();
+    _pas.dispose();
+    _conPas.dispose();
+    super.dispose();
+  }
+
+  void _validateAndSubmit(BuildContext context) {
+    if (_formKey.currentState!.validate()) {
+      print('Name: ${_nameController.text}');
+    }
+  }
+
+  void _formClear() {
+    _nameController.clear();
+    _emailController.clear();
+    _passwordController.clear();
+    _confirmPasswordController.clear();
+    _name.unfocus();
+    _email.unfocus();
+    _pas.unfocus();
+    _conPas.unfocus();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       backgroundColor: AppColors.darkBackground,
-      appBar: CustomAppBar(),
+      appBar: const CustomAppBar(
+        backgroundColor: AppColors.darkBackground,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -66,53 +108,128 @@ class _RegisterPageState extends State<RegisterPage> {
                     right: 24,
                     bottom: MediaQuery.of(context).viewInsets.bottom + 20,
                   ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        height: 24,
-                      ),
-                      Text(
-                        'NAME',
-                        style: GoogleFonts.sen().copyWith(
-                          fontSize: 13,
-                          color: Colors.black,
+                  child: Form(
+                    key: _formKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          height: 24,
                         ),
-                      ),
-                      SizedBox(
-                        height: 8,
-                      ),
-                      TextField(
-                        maxLines: 1,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(
-                          fillColor: AppColors.lightGrey,
-                          filled: true,
+                        CustomSpanText(firstText: 'NAME ', secondText: '*'),
+                        SizedBox(
+                          height: 8,
+                        ),
+
+                        // Name Field
+                        CustomTextFormField(
                           hintText: 'Your Name',
-                          hintStyle:
-                              GoogleFonts.sen().copyWith(color: Colors.grey),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.circular(10),
+                          controller: _nameController,
+                          focusNode: _name,
+                          keyboardType: TextInputType.name,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Name cannot be empty';
+                            } else if (!Validate.isName(value)) {
+                              return 'Invalid name';
+                            }
+                            return null;
+                          },
+                        ),
+
+                        SizedBox(
+                          height: 24,
+                        ),
+                        CustomSpanText(firstText: 'EMAIL ', secondText: '*'),
+                        SizedBox(
+                          height: 8,
+                        ),
+
+                        // Email Field
+                        CustomTextFormField(
+                          hintText: 'Your Email',
+                          controller: _emailController,
+                          focusNode: _email,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Email cannot be empty';
+                            } else if (!Validate.isEmail(value)) {
+                              return 'Invalid email';
+                            }
+                            return null;
+                          },
+                        ),
+
+                        SizedBox(
+                          height: 24,
+                        ),
+                        CustomSpanText(firstText: 'PASSWORD ', secondText: '*'),
+                        SizedBox(
+                          height: 8,
+                        ),
+                        // Password Field
+                        CustomTextFormField(
+                          hintText: 'Password',
+                          controller: _passwordController,
+                          focusNode: _pas,
+                          keyboardType: TextInputType.visiblePassword,
+                          isPassword: true,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Password cannot be empty';
+                            } else if (!Validate.isPassword(value)) {
+                              return 'Password must be at least 8 characters, include letters and numbers';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(
+                          height: 24,
+                        ),
+                        CustomSpanText(firstText: 'CONFIRM PASSWORD ', secondText: '*'),
+                        SizedBox(
+                          height: 8,
+                        ),
+                        // Confirm Password Field
+                        CustomTextFormField(
+                          hintText: 'Confirm Password',
+                          controller: _confirmPasswordController,
+                          focusNode: _conPas,
+                          keyboardType: TextInputType.visiblePassword,
+                          isPassword: true,
+                          validator: (value) {
+                            if (value!.isEmpty) {
+                              return 'Password cannot be empty';
+                            } else if (value != _passwordController.text) {
+                              return 'Password not match';
+                            }
+                            return null;
+                          },
+                        ),
+                        SizedBox(
+                          height: 47,
+                        ),
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: const Size(double.infinity, 62),
                           ),
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: BorderSide.none,
-                            borderRadius: BorderRadius.circular(10),
+                          onPressed: () {
+                            _validateAndSubmit(context);
+                            _formClear();
+                          },
+                          child: Text(
+                            'SIGN UP',
+                            style: GoogleFonts.sen().copyWith(
+                              color: Colors.white,
+                              fontSize: 14,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(
-                        height: 24,
-                      ),
-                      Text(
-                        'EMAIL',
-                        style: GoogleFonts.sen().copyWith(
-                            fontSize: 13,
-                            fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

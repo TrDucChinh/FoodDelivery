@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_delivery_app/commom/helpers/app_status_bar.dart';
 import 'package:food_delivery_app/core/configs/routes/go_router.dart';
 import 'package:food_delivery_app/core/configs/theme/app_theme.dart';
-import 'package:food_delivery_app/presentation/auth/pages/bloc/remeber_cubit.dart';
+import 'package:food_delivery_app/presentation/auth/bloc/remeber_cubit.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 

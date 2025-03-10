@@ -3,12 +3,13 @@ import 'package:food_delivery_app/core/configs/theme/app_color.dart';
 import 'package:go_router/go_router.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const CustomAppBar({super.key});
+  const CustomAppBar({super.key, required this.backgroundColor});
+  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor: AppColors.darkBackground,
+      backgroundColor: backgroundColor ?? AppColors.darkBackground,
       elevation: 0,
       leading: Transform.translate(
         offset: const Offset(

@@ -14,7 +14,9 @@ class ConfirmSendMailPage extends StatelessWidget {
     print('Email: $email');
     return Scaffold(
       backgroundColor: AppColors.darkBackground,
-      appBar: CustomAppBar(),
+      appBar: CustomAppBar(
+        backgroundColor: AppColors.darkBackground,
+      ),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
