@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class CustomSpanText extends StatelessWidget {

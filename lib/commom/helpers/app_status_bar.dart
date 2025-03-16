@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 
 class AppStatusBar {
   AppStatusBar._();

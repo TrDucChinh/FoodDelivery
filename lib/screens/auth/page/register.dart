@@ -3,7 +3,7 @@ import 'package:food_delivery_app/commom/ultis/validate.dart';
 import 'package:food_delivery_app/commom/widgets/app_bar.dart';
 import 'package:food_delivery_app/commom/widgets/custom_span_text.dart';
 import 'package:food_delivery_app/commom/widgets/custom_textformfield.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class RegisterPage extends StatefulWidget {

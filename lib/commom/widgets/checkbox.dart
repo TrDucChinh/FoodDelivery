@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:food_delivery_app/presentation/auth/bloc/remeber_cubit.dart';
+import 'package:food_delivery_app/screens/auth/bloc/remeber_cubit.dart';
 
 class CustomCheckBox extends StatefulWidget {
   const CustomCheckBox({super.key});

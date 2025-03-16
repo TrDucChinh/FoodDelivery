@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:food_delivery_app/commom/widgets/app_bar.dart';
-import 'package:food_delivery_app/core/configs/routes/app_routers.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/routes/app_routers.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 

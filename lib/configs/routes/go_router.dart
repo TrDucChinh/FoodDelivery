@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:food_delivery_app/core/configs/routes/app_routers.dart';
-import 'package:food_delivery_app/presentation/auth/pages/confirm_send_mail.dart';
-import 'package:food_delivery_app/presentation/auth/pages/forgot_password.dart';
-import 'package:food_delivery_app/presentation/auth/pages/login.dart';
-import 'package:food_delivery_app/presentation/auth/pages/register.dart';
+import 'package:food_delivery_app/configs/routes/app_routers.dart';
+import 'package:food_delivery_app/screens/auth/page/confirm_send_mail.dart';
+import 'package:food_delivery_app/screens/auth/page/forgot_password.dart';
+import 'package:food_delivery_app/screens/auth/page/login.dart';
+import 'package:food_delivery_app/screens/auth/page/register.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {

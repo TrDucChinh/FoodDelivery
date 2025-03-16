@@ -4,8 +4,8 @@ import 'package:food_delivery_app/commom/ultis/validate.dart';
 import 'package:food_delivery_app/commom/widgets/checkbox.dart';
 import 'package:food_delivery_app/commom/widgets/custom_span_text.dart';
 import 'package:food_delivery_app/commom/widgets/custom_textformfield.dart';
-import 'package:food_delivery_app/core/configs/routes/app_routers.dart';
-import 'package:food_delivery_app/core/configs/theme/app_color.dart';
+import 'package:food_delivery_app/configs/routes/app_routers.dart';
+import 'package:food_delivery_app/configs/theme/app_color.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
