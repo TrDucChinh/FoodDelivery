@@ -11,4 +11,6 @@ class AppColors {
   static const red = Color(0xFFFF0000);
   static const textColor= Color(0xFF32343E);
   static const searchBackground = Color(0xFFF6F6F6);
+  static const Color textPrimary = Color(0xFF32343E);
+  static const Color divider = Color(0xFFEBEBEB);
 }

@@ -44,18 +44,22 @@ class HomeScreen extends StatelessWidget {
             return LayoutBuilder(
               builder: (context, constraints) {
                 final screenWidth = MediaQuery.of(context).size.width;
+                final screenHeight = MediaQuery.of(context).size.height;
                 final isTablet = screenWidth > 600;
-                final horizontalPadding = screenWidth * 0.06;
-                final maxContentWidth = isTablet ? 700.0 : 480.0;
-                final categoryHeight = screenWidth * 0.4;
-    
+                final isLargeTablet = screenWidth > 900;
+                
+                // Responsive padding and sizing
+                final horizontalPadding = screenWidth * (isTablet ? 0.08 : 0.06);
+                final maxContentWidth = isLargeTablet ? 900.0 : (isTablet ? 700.0 : 480.0);
+                final categoryHeight = screenWidth * (isTablet ? 0.35 : 0.4);
+                
                 final displayedCategories = state.showAllCategories 
                     ? state.categories 
-                    : state.categories.take(5).toList();
+                    : state.categories.take(isTablet ? 6 : 5).toList();
     
                 final displayedRestaurants = state.showAllRestaurants 
                     ? state.restaurants 
-                    : state.restaurants.take(5).toList();
+                    : state.restaurants.take(isTablet ? 8 : 5).toList();
     
                 return RefreshIndicator(
                   onRefresh: () async {
@@ -69,9 +73,9 @@ class HomeScreen extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(height: MediaQuery.of(context).padding.top + 20),
+                            SizedBox(height: MediaQuery.of(context).padding.top + (isTablet ? 30 : 20)),
                             const DeliveryHeader(),
-                            const SizedBox(height: 24),
+                            SizedBox(height: screenHeight * 0.03),
                             BlocBuilder<GreetingBloc, GreetingState>(
                               builder: (context, greetingState) {
                                 String greeting = '';
@@ -82,7 +86,7 @@ class HomeScreen extends StatelessWidget {
                                   text: TextSpan(
                                     style: TextStyle(
                                       color: const Color(0xFF1E1D1D),
-                                      fontSize: isTablet ? 18 : 16,
+                                      fontSize: isLargeTablet ? 18 : (isTablet ? 16 : 14),
                                       fontFamily: 'Sen',
                                       height: 2,
                                     ),
@@ -108,8 +112,9 @@ class HomeScreen extends StatelessWidget {
                                   'All Categories',
                                   style: TextStyle(
                                     color: const Color(0xFF32343E),
-                                    fontSize: isTablet ? 22 : 20,
+                                    fontSize: isLargeTablet ? 24 : (isTablet ? 22 : 20),
                                     fontFamily: 'Sen',
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 TextButton(
@@ -122,7 +127,7 @@ class HomeScreen extends StatelessWidget {
                                         state.showAllCategories ? 'Show Less' : 'See All',
                                         style: TextStyle(
                                           color: const Color(0xFF333333),
-                                          fontSize: isTablet ? 18 : 16,
+                                          fontSize: isLargeTablet ? 20 : (isTablet ? 18 : 16),
                                           letterSpacing: -0.33,
                                         ),
                                       ),
@@ -140,7 +145,7 @@ class HomeScreen extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 21),
+                            SizedBox(height: screenHeight * 0.025),
                             // Categories List
                             AnimatedContainer(
                               duration: const Duration(milliseconds: 300),
@@ -149,7 +154,7 @@ class HomeScreen extends StatelessWidget {
                                 scrollDirection: Axis.horizontal,
                                 itemCount: displayedCategories.length,
                                 separatorBuilder: (context, index) => SizedBox(
-                                  width: screenWidth * 0.04,
+                                  width: screenWidth * (isTablet ? 0.03 : 0.04),
                                 ),
                                 itemBuilder: (context, index) { 
                                   final category = displayedCategories[index];
@@ -160,7 +165,7 @@ class HomeScreen extends StatelessWidget {
                                 },
                               ),
                             ),
-                            const SizedBox(height: 38),
+                            SizedBox(height: screenHeight * 0.04),
                             // Restaurants Header
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -169,8 +174,9 @@ class HomeScreen extends StatelessWidget {
                                   'Open Restaurants',
                                   style: TextStyle(
                                     color: const Color(0xFF32343E),
-                                    fontSize: isTablet ? 22 : 20,
+                                    fontSize: isLargeTablet ? 24 : (isTablet ? 22 : 20),
                                     fontFamily: 'Sen',
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
                                 TextButton(
@@ -183,7 +189,7 @@ class HomeScreen extends StatelessWidget {
                                         state.showAllRestaurants ? 'Show Less' : 'See All',
                                         style: TextStyle(
                                           color: const Color(0xFF333333),
-                                          fontSize: isTablet ? 18 : 16,
+                                          fontSize: isLargeTablet ? 20 : (isTablet ? 18 : 16),
                                           letterSpacing: -0.33,
                                         ),
                                       ),

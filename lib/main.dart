@@ -8,10 +8,12 @@ import 'package:food_delivery_app/configs/size_config.dart';
 import 'package:food_delivery_app/configs/theme/app_theme.dart';
 import 'package:food_delivery_app/firebase_options.dart';
 import 'package:food_delivery_app/repositories/restaurant_repository.dart';
+import 'package:food_delivery_app/repositories/search_repository.dart';
 import 'package:food_delivery_app/screens/auth/bloc/remeber_cubit.dart';
 import 'package:food_delivery_app/screens/home/bloc/greeting/greeting_bloc.dart';
 import 'package:food_delivery_app/screens/home/bloc/home/home_bloc.dart';
 import 'package:food_delivery_app/screens/home/bloc/home/home_event.dart';
+import 'package:food_delivery_app/screens/search/bloc/search_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -38,8 +40,11 @@ class MyApp extends StatelessWidget {
     SizeConfig().init(context);
 
     AppStatusBar.instance.setDarkStatusBar();
-    return RepositoryProvider(
-      create: (context) => RestaurantRepository(),
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider(create: (context) => RestaurantRepository()),
+        RepositoryProvider(create: (context) => SearchRepository()),
+      ],
       child: MultiBlocProvider(
         providers: [
           BlocProvider(
@@ -47,11 +52,16 @@ class MyApp extends StatelessWidget {
           ),
           BlocProvider(
             create: (context) => HomeBloc(
-              repository: RepositoryProvider.of<RestaurantRepository>(context),
+              repository: context.read<RestaurantRepository>(),
             )..add(LoadHomeData()),
           ),
           BlocProvider(
             create: (_) => GreetingBloc(),
+          ),
+          BlocProvider(
+            create: (context) => SearchBloc(
+              searchRepository: context.read<SearchRepository>(),
+            ),
           ),
         ],
         child: Builder(

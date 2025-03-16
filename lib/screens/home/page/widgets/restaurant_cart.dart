@@ -22,37 +22,46 @@ class RestaurantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.of(context).size.width;
+    final isTablet = screenWidth > 600;
+    final isLargeTablet = screenWidth > 900;
+    
+    final imageHeight = isLargeTablet ? 180.0 : (isTablet ? 160.0 : 140.0);
+    final spacing = isTablet ? 12.0 : 8.0;
+    final iconSize = isTablet ? 24.0 : 20.0;
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(12),
           child: Image.network(
             imageUrl,
             width: double.infinity,
-            height: 140,
+            height: imageHeight,
             fit: BoxFit.cover,
           ),
         ),
-        SizedBox(height: 8),
+        SizedBox(height: spacing),
         Text(
           name,
           style: TextStyle(
             color: Color(0xFF181C2E),
-            fontSize: 20,
+            fontSize: isLargeTablet ? 24 : (isTablet ? 22 : 20),
             fontFamily: 'Sen',
+            fontWeight: FontWeight.w600,
           ),
         ),
-        SizedBox(height: 5),
+        SizedBox(height: spacing * 0.6),
         Text(
           categories,
           style: TextStyle(
             color: Color(0xFFA0A5BA),
-            fontSize: 14,
+            fontSize: isTablet ? 16 : 14,
             fontFamily: 'Sen',
           ),
         ),
-        SizedBox(height: 13),
+        SizedBox(height: spacing * 1.6),
         Row(
           children: [
             // Rating
@@ -60,68 +69,68 @@ class RestaurantCard extends StatelessWidget {
               children: [
                 SvgPicture.asset(
                   'assets/icons/Star.svg',
-                  width: 20,
-                  height: 20,
+                  width: iconSize,
+                  height: iconSize,
                   colorFilter: ColorFilter.mode(
                     AppColors.primary,
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: 4),
+                SizedBox(width: spacing * 0.5),
                 Text(
                   rating.toString(),
                   style: TextStyle(
                     color: Color(0xFF181C2E),
-                    fontSize: 16,
+                    fontSize: isTablet ? 18 : 16,
                     fontFamily: 'Sen',
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ],
             ),
-            SizedBox(width: 40),
+            SizedBox(width: screenWidth * 0.08),
             // Delivery Fee
             Row(
               children: [
                 SvgPicture.asset(
                   'assets/icons/Car.svg',
-                  width: 20,
-                  height: 20,
+                  width: iconSize,
+                  height: iconSize,
                   colorFilter: ColorFilter.mode(
                     AppColors.primary,
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: 4),
+                SizedBox(width: spacing * 0.5),
                 Text(
                   deliveryFee,
                   style: TextStyle(
                     color: Color(0xFF181C2E),
-                    fontSize: 14,
+                    fontSize: isTablet ? 16 : 14,
                     fontFamily: 'Sen',
                   ),
                 ),
               ],
             ),
-            SizedBox(width: 40),
+            SizedBox(width: screenWidth * 0.08),
             // Delivery Time
             Row(
               children: [
                 SvgPicture.asset(
                   'assets/icons/Watch.svg',
-                  width: 20,
-                  height: 20,
+                  width: iconSize,
+                  height: iconSize,
                   colorFilter: ColorFilter.mode(
                     AppColors.primary,
                     BlendMode.srcIn,
                   ),
                 ),
-                SizedBox(width: 4),
+                SizedBox(width: spacing * 0.5),
                 Text(
                   deliveryTime,
                   style: TextStyle(
                     color: Color(0xFF181C2E),
-                    fontSize: 14,
+                    fontSize: isTablet ? 16 : 14,
                     fontFamily: 'Sen',
                   ),
                 ),

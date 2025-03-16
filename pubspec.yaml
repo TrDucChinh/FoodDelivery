@@ -43,7 +43,8 @@ dependencies:
   path_provider: ^2.1.5 
   firebase_core:
   firebase_auth:
-  equatable: 
+  equatable:
+  rxdart: ^0.27.7
 
 dev_dependencies:
   flutter_test:
