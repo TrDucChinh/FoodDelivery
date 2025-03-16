@@ -2,20 +2,23 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:food_delivery_app/commom/helpers/app_status_bar.dart';
-import 'package:food_delivery_app/configs/routes/go_router.dart';
-import 'package:food_delivery_app/configs/size_config.dart';
-import 'package:food_delivery_app/configs/theme/app_theme.dart';
+import 'package:food_delivery_app/core/config/size_config.dart';
+import 'package:food_delivery_app/core/theme/app_theme.dart';
+import 'package:food_delivery_app/common/helpers/app_status_bar.dart';
 import 'package:food_delivery_app/firebase_options.dart';
-import 'package:food_delivery_app/repositories/restaurant_repository.dart';
-import 'package:food_delivery_app/repositories/search_repository.dart';
-import 'package:food_delivery_app/screens/auth/bloc/remeber_cubit.dart';
-import 'package:food_delivery_app/screens/home/bloc/greeting/greeting_bloc.dart';
-import 'package:food_delivery_app/screens/home/bloc/home/home_bloc.dart';
-import 'package:food_delivery_app/screens/home/bloc/home/home_event.dart';
-import 'package:food_delivery_app/screens/search/bloc/search_bloc.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
+
+import 'core/routes/go_router.dart';
+import 'features/auth/bloc/remeber_cubit.dart';
+import 'features/home/bloc/greeting/greeting_bloc.dart';
+import 'features/home/bloc/home/home_bloc.dart';
+import 'features/home/bloc/home/home_event.dart';
+import 'features/home/data/restaurant_repository.dart';
+import 'features/result_search/bloc/food_bloc.dart';
+import 'features/result_search/data/food_repository.dart';
+import 'features/search/bloc/search_bloc.dart';
+import 'features/search/data/search_repository.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -44,6 +47,7 @@ class MyApp extends StatelessWidget {
       providers: [
         RepositoryProvider(create: (context) => RestaurantRepository()),
         RepositoryProvider(create: (context) => SearchRepository()),
+        RepositoryProvider(create: (context) => FoodRepository()),
       ],
       child: MultiBlocProvider(
         providers: [
@@ -63,6 +67,11 @@ class MyApp extends StatelessWidget {
               searchRepository: context.read<SearchRepository>(),
             ),
           ),
+          BlocProvider(
+            create: (_) => FoodBloc(
+              repository: context.read<FoodRepository>(),
+            ),
+          ),
         ],
         child: Builder(
           builder: (context) {
@@ -72,12 +81,12 @@ class MyApp extends StatelessWidget {
               builder: (context, state) => MaterialApp.router(
                 debugShowCheckedModeBanner: false,
                 theme: AppTheme.lightTheme,
-                routerConfig: AppRouter.router,
+                routerConfig: router,
               ),
             );
           },
         ),
       ),
-    );
+    ); 
   }
 }
