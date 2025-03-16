@@ -4,9 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_delivery_app/commom/helpers/app_status_bar.dart';
 import 'package:food_delivery_app/configs/routes/go_router.dart';
+import 'package:food_delivery_app/configs/size_config.dart';
 import 'package:food_delivery_app/configs/theme/app_theme.dart';
 import 'package:food_delivery_app/firebase_options.dart';
+import 'package:food_delivery_app/repositories/restaurant_repository.dart';
 import 'package:food_delivery_app/screens/auth/bloc/remeber_cubit.dart';
+import 'package:food_delivery_app/screens/home/bloc/greeting/greeting_bloc.dart';
+import 'package:food_delivery_app/screens/home/bloc/home/home_bloc.dart';
+import 'package:food_delivery_app/screens/home/bloc/home/home_event.dart';
 import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -29,18 +34,38 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Initialize SizeConfig
+    SizeConfig().init(context);
+
     AppStatusBar.instance.setDarkStatusBar();
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (_) => RemeberCubit(),
-        ),
-      ],
-      child: BlocBuilder<RemeberCubit, bool>(
-        builder: (context, state) => MaterialApp.router(
-          debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightTheme,
-          routerConfig: AppRouter.router,
+    return RepositoryProvider(
+      create: (context) => RestaurantRepository(),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) => RemeberCubit(),
+          ),
+          BlocProvider(
+            create: (context) => HomeBloc(
+              repository: RepositoryProvider.of<RestaurantRepository>(context),
+            )..add(LoadHomeData()),
+          ),
+          BlocProvider(
+            create: (_) => GreetingBloc(),
+          ),
+        ],
+        child: Builder(
+          builder: (context) {
+            SizeConfig().init(context);
+
+            return BlocBuilder<RemeberCubit, bool>(
+              builder: (context, state) => MaterialApp.router(
+                debugShowCheckedModeBanner: false,
+                theme: AppTheme.lightTheme,
+                routerConfig: AppRouter.router,
+              ),
+            );
+          },
         ),
       ),
     );

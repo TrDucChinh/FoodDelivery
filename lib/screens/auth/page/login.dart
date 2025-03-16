@@ -43,7 +43,7 @@ class _LoginPageState extends State<LoginPage> {
   void _validateAndLogin(BuildContext context) {
     if (_formKey.currentState!.validate()) {
       // Nếu tất cả input hợp lệ
-      print("Login successful!");
+      print('Login successful!');
 
       /// Thực hiện logic đăng nhập ở đây...
     }
@@ -181,7 +181,8 @@ class _LoginPageState extends State<LoginPage> {
                             minimumSize: Size(double.infinity, 62),
                           ),
                           onPressed: () {
-                            _validateAndLogin(context);
+                            // _validateAndLogin(context);
+                            context.go(RoutersPath.home);
                           },
                           child: Text(
                             'LOG IN',

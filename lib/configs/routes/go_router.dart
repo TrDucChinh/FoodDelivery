@@ -4,6 +4,7 @@ import 'package:food_delivery_app/screens/auth/page/confirm_send_mail.dart';
 import 'package:food_delivery_app/screens/auth/page/forgot_password.dart';
 import 'package:food_delivery_app/screens/auth/page/login.dart';
 import 'package:food_delivery_app/screens/auth/page/register.dart';
+import 'package:food_delivery_app/screens/home/page/home_srceen.dart';
 import 'package:go_router/go_router.dart';
 
 class AppRouter {
@@ -33,6 +34,13 @@ class AppRouter {
         path: RoutersPath.register,
         pageBuilder: (context, state) => MaterialPage(
           child: RegisterPage(),
+        ),
+      ),
+
+      GoRoute(
+        path: RoutersPath.home,
+        pageBuilder: (context, state) => MaterialPage(
+          child: HomeScreen(),
         ),
       ),
     ],

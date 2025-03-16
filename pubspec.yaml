@@ -43,6 +43,7 @@ dependencies:
   path_provider: ^2.1.5 
   firebase_core:
   firebase_auth:
+  equatable: 
 
 dev_dependencies:
   flutter_test:
