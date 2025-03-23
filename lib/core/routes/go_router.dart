@@ -11,6 +11,10 @@ import '../../features/result_search/data/food_repository.dart';
 import '../../features/result_search/page/food_item.dart';
 import '../../features/search/page/search_screen.dart';
 import '../../features/restaurant_detail/page/restaurant_details_screen.dart';
+import '../../features/food_detail/page/food_detail_screen.dart';
+import '../../features/food_detail/bloc/food_detail_bloc.dart';
+import '../../features/food_detail/bloc/food_detail_event.dart';
+import '../../features/food_detail/data/food_detail_repository.dart';
 import 'app_routers.dart';
 
 final router = GoRouter(
@@ -57,6 +61,19 @@ final router = GoRouter(
       path: RoutersPath.restaurantDetail,
       name: 'restaurantDetail',
       builder: (context, state) => const RestaurantViewScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.foodDetail,
+      name: 'foodDetail',
+      builder: (context, state) {
+        final foodId = state.pathParameters['id'] ?? '';
+        return BlocProvider(
+          create: (context) => FoodDetailBloc(
+            repository: context.read<FoodDetailRepository>(),
+          )..add(LoadFoodDetail(foodId)),
+          child: FoodDetailScreen(foodId: foodId),
+        );
+      },
     ),
   ],
 );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import '../../../common/helpers/app_status_bar.dart';
 import '../../../core/theme/app_color.dart';
 import '../bloc/search_bloc.dart';
@@ -291,6 +292,11 @@ class SearchScreenContent extends StatelessWidget {
                                 fontSize: contentFontSize,
                                 title: food.name,
                                 restaurant: food.restaurant,
+                                onTap: () => context.pushNamed(
+                                  'foodDetail',
+                                  pathParameters: {'id': food.id},
+                                  extra: food,
+                                ),
                               ),
                             )
                             .toList(),

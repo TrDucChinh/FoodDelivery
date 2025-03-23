@@ -16,4 +16,5 @@ class AppColors {
   static const Color secondaryText = Color(0xFF646982);
   static const Color imagePlaceholder = Color(0xFF98A8B8);
   static const Color gray = Color(0xFFF5F5F5);
+   static const Color ingredientBg = Color(0xFFFFEBE4);
 }

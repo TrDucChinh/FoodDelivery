@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:food_delivery_app/core/theme/app_color.dart';
-import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
-import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_event.dart';
-import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_state.dart';
-import 'package:food_delivery_app/features/restaurant_detail/page/widgets/category_item.dart';
-import 'package:food_delivery_app/features/restaurant_detail/page/widgets/menu_item_card.dart';
+import '../../../core/theme/app_color.dart';
+import '../../../models/food.dart';
+import '../bloc/restaurant_detail_bloc.dart';
+import '../bloc/restaurant_detail_event.dart';
+import '../bloc/restaurant_detail_state.dart';
+import '../page/widgets/category_item.dart';
+import '../page/widgets/menu_item_card.dart';
 
 class RestaurantViewScreen extends StatelessWidget {
   const RestaurantViewScreen({super.key});
@@ -178,6 +179,25 @@ class RestaurantViewScreen extends StatelessWidget {
                           price: state.menuItems[index]['price'],
                           onAddTap: () => context.read<RestaurantDetailBloc>()
                               .add(AddToCartEvent(state.menuItems[index]['id'])),
+                          onTap: () {
+                            final menuItem = state.menuItems[index];
+                            context.pushNamed(
+                              'foodDetail',
+                              pathParameters: {'id': menuItem['id']},
+                              extra: Food(
+                                id: menuItem['id'],
+                                name: menuItem['title'],
+                                restaurant: menuItem['restaurant'],
+                                price: menuItem['price'],
+                                imageUrl: menuItem['imageUrl'] ?? '',
+                                rating: menuItem['rating'] ?? 0.0,
+                                description: menuItem['description'] ?? '',
+                                ingredients: menuItem['ingredients'] ?? [],
+                                category: menuItem['category'] ?? 'Food',
+                                nutritionInfo: menuItem['nutritionInfo'] ?? {},
+                              ),
+                            );
+                          },
                           fontSize: contentFontSize,
                         ),
                         childCount: state.menuItems.length,

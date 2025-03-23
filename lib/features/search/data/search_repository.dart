@@ -38,7 +38,7 @@ class SearchRepository {
         deliveryTime: '20 min',
       ),
       Restaurant(
-        id: '1',
+        id: '4',
         name: 'rose garden restaurant',
         imageUrl:
             'https://cdn.builder.io/api/v1/image/assets/71093f9007ff4144bc549d768b31ecca/8f7950a77828be7840f0bba6272cdea9fff38a6ddd87e88b5e7e803f728e8e88?placeholderIfAbsent=true',
@@ -62,6 +62,15 @@ class SearchRepository {
         price: 12.99,
         rating: 4.5,
         restaurant: 'rose garden restaurant',
+        description: 'Delicious buffalo pizza with spicy sauce and premium toppings.',
+        category: 'Pizza',
+        ingredients: ['Buffalo Sauce', 'Mozzarella', 'Chicken', 'Onions'],
+        nutritionInfo: {
+          'calories': '800',
+          'protein': '35g',
+          'carbs': '75g',
+          'fat': '30g',
+        },
       ),
       Food(
         id: '2',
@@ -71,6 +80,15 @@ class SearchRepository {
         price: 12.99,
         rating: 4.5,
         restaurant: 'rose garden restaurant',
+        description: 'Delicious buffalo pizza with spicy sauce and premium toppings.',
+        category: 'Pizza',
+        ingredients: ['Buffalo Sauce', 'Mozzarella', 'Chicken', 'Onions'],
+        nutritionInfo: {
+          'calories': '800',
+          'protein': '35g',
+          'carbs': '75g',
+          'fat': '30g',
+        },
       ),
       Food(
         id: '3',
@@ -80,6 +98,15 @@ class SearchRepository {
         price: 12.99,
         rating: 4.5,
         restaurant: 'rose garden restaurant',
+        description: 'Delicious buffalo pizza with spicy sauce and premium toppings.',
+        category: 'Pizza',
+        ingredients: ['Buffalo Sauce', 'Mozzarella', 'Chicken', 'Onions'],
+        nutritionInfo: {
+          'calories': '800',
+          'protein': '35g',
+          'carbs': '75g',
+          'fat': '30g',
+        },
       ),
     ];
   }

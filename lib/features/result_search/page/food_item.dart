@@ -144,7 +144,14 @@ class FoodItem extends StatelessWidget {
                                 final sortedFoods = List<Food>.from(state.popularFood)
                                   ..sort((a, b) => (b.rating).compareTo(a.rating));
                                 return sortedFoods.take(4).map(
-                                  (food) => PopularFoodItem(food: food),
+                                  (food) => PopularFoodItem(
+                                    food: food,
+                                    onTap: () => context.pushNamed(
+                                      'foodDetail',
+                                      pathParameters: {'id': food.id},
+                                      extra: food,
+                                    ),
+                                  ),
                                 ).toList();
                               }(),
                             ),

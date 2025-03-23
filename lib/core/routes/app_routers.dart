@@ -7,4 +7,5 @@ class RoutersPath {
   static const String search = '/search';
   static const String searchResult = '/search-result';
   static const String restaurantDetail = '/detail';
+  static const String foodDetail = '/food-detail/:id';
 }
