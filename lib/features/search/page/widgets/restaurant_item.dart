@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-
-import '../../../../core/theme/app_color.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:food_delivery_app/core/theme/app_color.dart';
+import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
+import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_event.dart';
 
 class RestaurantItem extends StatelessWidget {
   final String name;
@@ -17,58 +19,66 @@ class RestaurantItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 60,
-          height: 60,
-          decoration: BoxDecoration(
-            color: const Color(0xFFE5E7EB),
-            borderRadius: BorderRadius.circular(8),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                name,
+    return GestureDetector(
+      onTap: () {
+        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent());
+        context.pushNamed('restaurantDetail');
+      },
+      child: Row(
+        children: [
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: AppColors.lightGrey,
+              shape: BoxShape.circle,
+            ),
+            child: Center(
+              child: Text(
+                name[0].toUpperCase(),
                 style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontFamily: 'Inter',
                   fontSize: fontSize,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.darkGrey,
                 ),
               ),
-              const SizedBox(height: 4),
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    'assets/icons/Star.svg',
-                    width: fontSize,
-                    height: fontSize,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.primary,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-              
-                  const SizedBox(width: 4),
-                  Text(
-                    rating.toString(),
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontSize: fontSize * 0.875,
-                      fontFamily: 'Inter',
-                    ),
-                  ),
-                ],
-              ),
-            ],
+            ),
           ),
-        ),
-      ],
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.star,
+                      color: AppColors.primary,
+                      size: fontSize - 2,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      rating.toString(),
+                      style: TextStyle(
+                        fontSize: fontSize - 2,
+                        color: AppColors.textColor.withOpacity(0.7),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

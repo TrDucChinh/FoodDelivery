@@ -19,6 +19,11 @@ import 'features/result_search/bloc/food_bloc.dart';
 import 'features/result_search/data/food_repository.dart';
 import 'features/search/bloc/search_bloc.dart';
 import 'features/search/data/search_repository.dart';
+import 'features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
+import 'features/restaurant_detail/page/restaurant_details_screen.dart';
+import 'features/home/page/home_srceen.dart';
+import 'features/search/page/search_screen.dart';
+import 'features/result_search/page/food_item.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -72,6 +77,7 @@ class MyApp extends StatelessWidget {
               repository: context.read<FoodRepository>(),
             ),
           ),
+          BlocProvider(create: (context) => RestaurantDetailBloc()),
         ],
         child: Builder(
           builder: (context) {

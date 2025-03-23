@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../../core/theme/app_color.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:food_delivery_app/core/theme/app_color.dart';
+import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
+import 'package:food_delivery_app/features/restaurant_detail/bloc/restaurant_detail_event.dart';
 
 class RestaurantCard extends StatelessWidget {
   final String imageUrl;
   final String name;
-  final String categories;
+  final List<String> categories;
   final double rating;
   final String deliveryFee;
   final String deliveryTime;
@@ -23,123 +25,89 @@ class RestaurantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isTablet = screenWidth > 600;
-    final isLargeTablet = screenWidth > 900;
-    
-    final imageHeight = isLargeTablet ? 180.0 : (isTablet ? 160.0 : 140.0);
-    final spacing = isTablet ? 12.0 : 8.0;
-    final iconSize = isTablet ? 24.0 : 20.0;
-    
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: Image.network(
-            imageUrl,
-            width: double.infinity,
-            height: imageHeight,
-            fit: BoxFit.cover,
-          ),
+    return GestureDetector(
+      onTap: () {
+        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent());
+        context.pushNamed('restaurantDetail');
+      },
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
         ),
-        SizedBox(height: spacing),
-        Text(
-          name,
-          style: TextStyle(
-            color: Color(0xFF181C2E),
-            fontSize: isLargeTablet ? 24 : (isTablet ? 22 : 20),
-            fontFamily: 'Sen',
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        SizedBox(height: spacing * 0.6),
-        Text(
-          categories,
-          style: TextStyle(
-            color: Color(0xFFA0A5BA),
-            fontSize: isTablet ? 16 : 14,
-            fontFamily: 'Sen',
-          ),
-        ),
-        SizedBox(height: spacing * 1.6),
-        Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Rating
+            ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: Image.network(
+                imageUrl,
+                height: 120,
+                width: double.infinity,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              name,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              categories.join(' • '),
+              style: TextStyle(
+                fontSize: 14,
+                color: AppColors.textColor.withOpacity(0.7),
+              ),
+            ),
+            const SizedBox(height: 8),
             Row(
               children: [
-                SvgPicture.asset(
-                  'assets/icons/Star.svg',
-                  width: iconSize,
-                  height: iconSize,
-                  colorFilter: ColorFilter.mode(
-                    AppColors.primary,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                SizedBox(width: spacing * 0.5),
+                Icon(Icons.star, color: AppColors.primary, size: 16),
+                const SizedBox(width: 4),
                 Text(
                   rating.toString(),
-                  style: TextStyle(
-                    color: Color(0xFF181C2E),
-                    fontSize: isTablet ? 18 : 16,
-                    fontFamily: 'Sen',
-                    fontWeight: FontWeight.w700,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-              ],
-            ),
-            SizedBox(width: screenWidth * 0.08),
-            // Delivery Fee
-            Row(
-              children: [
-                SvgPicture.asset(
-                  'assets/icons/Car.svg',
-                  width: iconSize,
-                  height: iconSize,
-                  colorFilter: ColorFilter.mode(
-                    AppColors.primary,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                SizedBox(width: spacing * 0.5),
+                const SizedBox(width: 16),
+                Icon(Icons.local_shipping, color: AppColors.primary, size: 16),
+                const SizedBox(width: 4),
                 Text(
                   deliveryFee,
-                  style: TextStyle(
-                    color: Color(0xFF181C2E),
-                    fontSize: isTablet ? 16 : 14,
-                    fontFamily: 'Sen',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
-              ],
-            ),
-            SizedBox(width: screenWidth * 0.08),
-            // Delivery Time
-            Row(
-              children: [
-                SvgPicture.asset(
-                  'assets/icons/Watch.svg',
-                  width: iconSize,
-                  height: iconSize,
-                  colorFilter: ColorFilter.mode(
-                    AppColors.primary,
-                    BlendMode.srcIn,
-                  ),
-                ),
-                SizedBox(width: spacing * 0.5),
+                const SizedBox(width: 16),
+                Icon(Icons.access_time, color: AppColors.primary, size: 16),
+                const SizedBox(width: 4),
                 Text(
                   deliveryTime,
-                  style: TextStyle(
-                    color: Color(0xFF181C2E),
-                    fontSize: isTablet ? 16 : 14,
-                    fontFamily: 'Sen',
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ],
         ),
-      ],
+      ),
     );
   }
 }

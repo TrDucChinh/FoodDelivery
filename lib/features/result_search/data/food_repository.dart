@@ -72,7 +72,7 @@ class FoodRepository {
         rating: 4.7,
         deliveryTime: '20 min',
         deliveryFee: 'Free',
-        categories: 'Burger - Chiken - Riche - Wings',
+        categories: ['Burger', 'Chiken', 'Riche', 'Wings'],
       ),
       Restaurant(
         id: '1',
@@ -82,7 +82,7 @@ class FoodRepository {
         rating: 4.7,
         deliveryTime: '20 min',
         deliveryFee: 'Free',
-        categories: 'Burger - Chiken - Riche - Wings',
+        categories: ['Burger', 'Chiken', 'Riche', 'Wings'],
       ),
       Restaurant(
         id: '1',
@@ -92,7 +92,7 @@ class FoodRepository {
         rating: 4.7,
         deliveryTime: '20 min',
         deliveryFee: 'Free',
-        categories: 'Burger - Chiken - Riche - Wings',
+        categories: ['Burger', 'Chiken', 'Riche', 'Wings'],
       ),
       Restaurant(
         id: '1',
@@ -102,7 +102,7 @@ class FoodRepository {
         rating: 4.7,
         deliveryTime: '20 min',
         deliveryFee: 'Free',
-        categories: 'Burger - Chiken - Riche - Wings',
+        categories: ['Burger', 'Chiken', 'Riche', 'Wings'],
       ),
       // Add more restaurants as needed
     ];

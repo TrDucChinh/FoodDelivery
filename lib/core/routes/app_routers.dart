@@ -6,4 +6,5 @@ class RoutersPath {
   static const String confirmSendMail = '/confirm-send-mail';
   static const String search = '/search';
   static const String searchResult = '/search-result';
+  static const String restaurantDetail = '/detail';
 }

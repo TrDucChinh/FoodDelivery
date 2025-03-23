@@ -10,6 +10,7 @@ import '../../features/result_search/bloc/food_event.dart';
 import '../../features/result_search/data/food_repository.dart';
 import '../../features/result_search/page/food_item.dart';
 import '../../features/search/page/search_screen.dart';
+import '../../features/restaurant_detail/page/restaurant_details_screen.dart';
 import 'app_routers.dart';
 
 final router = GoRouter(
@@ -51,6 +52,11 @@ final router = GoRouter(
           child: FoodItem(query: query),
         );
       },
+    ),
+    GoRoute(
+      path: RoutersPath.restaurantDetail,
+      name: 'restaurantDetail',
+      builder: (context, state) => const RestaurantViewScreen(),
     ),
   ],
 );

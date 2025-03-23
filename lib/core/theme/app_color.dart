@@ -13,4 +13,7 @@ class AppColors {
   static const searchBackground = Color(0xFFF6F6F6);
   static const Color textPrimary = Color(0xFF32343E);
   static const Color divider = Color(0xFFEBEBEB);
+  static const Color secondaryText = Color(0xFF646982);
+  static const Color imagePlaceholder = Color(0xFF98A8B8);
+  static const Color gray = Color(0xFFF5F5F5);
 }
