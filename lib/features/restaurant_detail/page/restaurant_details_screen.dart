@@ -185,10 +185,10 @@ class RestaurantViewScreen extends StatelessWidget {
                               'foodDetail',
                               pathParameters: {'id': menuItem['id']},
                               extra: Food(
-                                id: menuItem['id'],
+                                id: menuItem['id'].toString(),
                                 name: menuItem['title'],
                                 restaurant: menuItem['restaurant'],
-                                price: menuItem['price'],
+                                price: double.parse(menuItem['price'].toString().replaceAll(RegExp(r'[^0-9.]'), '')),
                                 imageUrl: menuItem['imageUrl'] ?? '',
                                 rating: menuItem['rating'] ?? 0.0,
                                 description: menuItem['description'] ?? '',
@@ -218,7 +218,7 @@ class RestaurantViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildCircularButton(IconData icon, VoidCallback? onTap, double size) {
+  Widget  _buildCircularButton(IconData icon, VoidCallback? onTap, double size) {
     return GestureDetector(
       onTap: onTap,
       child: Container(

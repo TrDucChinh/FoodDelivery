@@ -8,4 +8,6 @@ class RoutersPath {
   static const String searchResult = '/search-result';
   static const String restaurantDetail = '/detail';
   static const String foodDetail = '/food-detail/:id';
+  static const String cart = '/cart';
+  static const String finishOrder = '/finish-order';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../models/cart_item_model.dart';
 import '../data/food_detail_repository.dart';
 import 'food_detail_event.dart';
 import 'food_detail_state.dart';
@@ -36,7 +37,10 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
   ) {
     if (state is FoodDetailLoaded) {
       final currentState = state as FoodDetailLoaded;
-      emit(currentState.copyWith(quantity: event.quantity));
+      emit(currentState.copyWith(
+        quantity: event.quantity,
+        selectedSize: event.selectedSize,
+      ),);
     }
   }
 
@@ -47,8 +51,19 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
     if (state is FoodDetailLoaded) {
       final currentState = state as FoodDetailLoaded;
       try {
-        // TODO: Implement add to cart functionality
-        // await repository.addToCart(event.foodId, currentState.quantity);
+        final cartItem = CartItem(
+          id: currentState.food.id,
+          title: currentState.food.name,
+          price: currentState.food.price,
+          quantity: currentState.quantity,
+          size: currentState.selectedSize,
+          imageUrl: currentState.food.imageUrl,
+        );
+        
+        await repository.addToCart(cartItem);
+        
+        // Show success state or navigate back
+        emit(currentState.copyWith(isAddedToCart: true));
       } catch (e) {
         emit(
           FoodDetailError(

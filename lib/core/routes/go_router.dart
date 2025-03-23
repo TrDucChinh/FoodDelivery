@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:food_delivery_app/features/cart/page/widgets/congratulations.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/page/confirm_send_mail.dart';
 import '../../features/auth/page/forgot_password.dart';
@@ -15,6 +16,7 @@ import '../../features/food_detail/page/food_detail_screen.dart';
 import '../../features/food_detail/bloc/food_detail_bloc.dart';
 import '../../features/food_detail/bloc/food_detail_event.dart';
 import '../../features/food_detail/data/food_detail_repository.dart';
+import '../../features/cart/page/cart_screen.dart';
 import 'app_routers.dart';
 
 final router = GoRouter(
@@ -74,6 +76,14 @@ final router = GoRouter(
           child: FoodDetailScreen(foodId: foodId),
         );
       },
+    ),
+    GoRoute(
+      path: RoutersPath.cart,
+      builder: (context, state) => const CartScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.finishOrder,
+      builder: (context, state) => const  PaymentSuccessfulScreen(),
     ),
   ],
 );

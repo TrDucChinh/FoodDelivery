@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:food_delivery_app/core/routes/app_routers.dart';
+import 'package:food_delivery_app/features/cart/page/bloc/cart_bloc.dart';
+import 'package:food_delivery_app/features/cart/page/bloc/cart_state.dart';
 import 'package:go_router/go_router.dart';
 import '../../../common/helpers/app_status_bar.dart';
 import '../../../core/theme/app_color.dart';
@@ -89,25 +92,18 @@ class SearchScreenContent extends StatelessWidget {
                       ),
                       // Cart Icon
                       InkWell(
-                        onTap: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Cart'),
-                              duration: Duration(seconds: 1),
-                            ),
-                          );
-                        },
+                        onTap: () => context.push(RoutersPath.cart),
                         borderRadius: BorderRadius.circular(iconSize / 2),
-                        child: Stack(
-                          children: [
-                            Container(
-                              width: iconSize,
-                              height: iconSize,
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF181C2E),
-                                shape: BoxShape.circle,
-                              ),
-                              child: Center(
+                        child: Container(
+                          width: iconSize,
+                          height: iconSize,
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF181C2E),
+                            shape: BoxShape.circle,
+                          ),
+                          child: Stack(
+                            children: [
+                              Center(
                                 child: SvgPicture.asset(
                                   'assets/icons/Cart.svg',
                                   colorFilter: const ColorFilter.mode(
@@ -118,30 +114,37 @@ class SearchScreenContent extends StatelessWidget {
                                   height: isTablet ? 24.0 : 20.0,
                                 ),
                               ),
-                            ),
-                            Positioned(
-                              top: 0,
-                              right: 0,
-                              child: Container(
-                                width: isTablet ? 22.0 : 18.0,
-                                height: isTablet ? 22.0 : 18.0,
-                                decoration: const BoxDecoration(
-                                  color: AppColors.primary,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    '2',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: isTablet ? 14.0 : 12.0,
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ),
+                              BlocBuilder<CartBloc, CartState>(
+                                builder: (context, state) {
+                                  if (state is CartLoaded && state.items.isNotEmpty) {
+                                    return Positioned(
+                                      top: 0,
+                                      right: 0,
+                                      child: Container(
+                                        width: isTablet ? 22.0 : 18.0,
+                                        height: isTablet ? 22.0 : 18.0,
+                                        decoration: const BoxDecoration(
+                                          color: AppColors.primary,
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            state.items.length.toString(),
+                                            style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: isTablet ? 14 : 12,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return const SizedBox.shrink();
+                                },
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ],

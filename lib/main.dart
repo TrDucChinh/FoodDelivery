@@ -22,7 +22,8 @@ import 'features/search/data/search_repository.dart';
 import 'features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
 import 'features/food_detail/bloc/food_detail_bloc.dart';
 import 'features/food_detail/data/food_detail_repository.dart';
-
+import 'features/cart/page/bloc/cart_bloc.dart';
+import 'features/cart/page/bloc/cart_event.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -47,59 +48,68 @@ class MyApp extends StatelessWidget {
     SizeConfig().init(context);
 
     AppStatusBar.instance.setDarkStatusBar();
-    return MultiRepositoryProvider(
+    return MultiBlocProvider(
       providers: [
-        RepositoryProvider(create: (context) => RestaurantRepository()),
-        RepositoryProvider(create: (context) => SearchRepository()),
-        RepositoryProvider(create: (context) => FoodRepository()),
-        RepositoryProvider(
-          create: (context) => FoodDetailRepository(),
+        BlocProvider<CartBloc>(
+          create: (context) => CartBloc()..add(CartStarted()),
         ),
       ],
-      child: MultiBlocProvider(
+      child: MultiRepositoryProvider(
         providers: [
-          BlocProvider(
-            create: (_) => RemeberCubit(),
-          ),
-          BlocProvider(
-            create: (context) => HomeBloc(
-              repository: context.read<RestaurantRepository>(),
-            )..add(LoadHomeData()),
-          ),
-          BlocProvider(
-            create: (_) => GreetingBloc(),
-          ),
-          BlocProvider(
-            create: (context) => SearchBloc(
-              searchRepository: context.read<SearchRepository>(),
-            ),
-          ),
-          BlocProvider(
-            create: (_) => FoodBloc(
-              repository: context.read<FoodRepository>(),
-            ),
-          ),
-          BlocProvider(create: (context) => RestaurantDetailBloc()),
-          BlocProvider(
-            create: (context) => FoodDetailBloc(
-              repository: context.read<FoodDetailRepository>(),
+          RepositoryProvider(create: (context) => RestaurantRepository()),
+          RepositoryProvider(create: (context) => SearchRepository()),
+          RepositoryProvider(create: (context) => FoodRepository()),
+          RepositoryProvider(
+            create: (context) => FoodDetailRepository(
+              cartBloc: context.read<CartBloc>(),
             ),
           ),
         ],
-        child: Builder(
-          builder: (context) {
-            SizeConfig().init(context);
-
-            return BlocBuilder<RemeberCubit, bool>(
-              builder: (context, state) => MaterialApp.router(
-                debugShowCheckedModeBanner: false,
-                theme: AppTheme.lightTheme,
-                routerConfig: router,
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => RemeberCubit(),
+            ),
+            BlocProvider(
+              create: (context) => HomeBloc(
+                repository: context.read<RestaurantRepository>(),
+              )..add(LoadHomeData()),
+            ),
+            BlocProvider(
+              create: (_) => GreetingBloc(),
+            ),
+            BlocProvider(
+              create: (context) => SearchBloc(
+                searchRepository: context.read<SearchRepository>(),
               ),
-            );
-          },
+            ),
+            BlocProvider(
+              create: (_) => FoodBloc(
+                repository: context.read<FoodRepository>(),
+              ),
+            ),
+            BlocProvider(create: (context) => RestaurantDetailBloc()),
+            BlocProvider(
+              create: (context) => FoodDetailBloc(
+                repository: context.read<FoodDetailRepository>(),
+              ),
+            ),
+          ],
+          child: Builder(
+            builder: (context) {
+              SizeConfig().init(context);
+
+              return BlocBuilder<RemeberCubit, bool>(
+                builder: (context, state) => MaterialApp.router(
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.lightTheme,
+                  routerConfig: router,
+                ),
+              );
+            },
+          ),
         ),
       ),
-    ); 
+    );
   }
 }

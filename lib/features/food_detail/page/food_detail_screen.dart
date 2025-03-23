@@ -18,8 +18,6 @@ class FoodDetailScreen extends StatefulWidget {
 }
 
 class _FoodDetailScreenState extends State<FoodDetailScreen> {
-  String selectedSize = '10"'; // Default selected size
-
   @override
   void initState() {
     super.initState();
@@ -33,7 +31,20 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: BlocBuilder<FoodDetailBloc, FoodDetailState>(
+      body: BlocConsumer<FoodDetailBloc, FoodDetailState>(
+        listener: (context, state) {
+          if (state is FoodDetailLoaded && state.isAddedToCart) {
+            // Show success message
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                content: Text('Added to cart successfully!'),
+                backgroundColor: Colors.green,
+              ),
+            );
+            // Navigate back
+            context.pop();
+          }
+        },
         builder: (context, state) {
           if (state is FoodDetailLoading) {
             return const Center(child: CircularProgressIndicator());
@@ -85,7 +96,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                             const SizedBox(height: 19),
                             _buildDescription(context, food),
                             const SizedBox(height: 30),
-                            _buildSizeSelector(context),
+                            _buildSizeSelector(context, state),
                             const SizedBox(height: 30),
                             _buildIngredientsSection(context, food),
                             const SizedBox(height: 184), // Space for cart section
@@ -224,7 +235,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
     );
   }
 
-  Widget _buildSizeSelector(BuildContext context) {
+  Widget _buildSizeSelector(BuildContext context, FoodDetailLoaded state) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -239,24 +250,28 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
         const SizedBox(height: 14),
         Row(
           children: [
-            _buildSizeOption('10"'),
+            _buildSizeOption('10"', state),
             const SizedBox(width: 10),
-            _buildSizeOption('14"'),
+            _buildSizeOption('14"', state),
             const SizedBox(width: 10),
-            _buildSizeOption('16"'),
+            _buildSizeOption('16"', state),
           ],
         ),
       ],
     );
   }
 
-  Widget _buildSizeOption(String size) {
-    final isSelected = selectedSize == size;
+  Widget _buildSizeOption(String size, FoodDetailLoaded state) {
+    final isSelected = state.selectedSize == size;
     return GestureDetector(
       onTap: () {
-        setState(() {
-          selectedSize = size;
-        });
+        context.read<FoodDetailBloc>().add(
+          UpdateQuantity(
+            state.food.id,
+            state.quantity,
+            selectedSize: size,
+          ),
+        );
       },
       child: Container(
         width: 48,

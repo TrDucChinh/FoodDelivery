@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-
+import 'package:go_router/go_router.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_color.dart';
+import '../../../../core/routes/app_routers.dart';
+import '../../../cart/page/bloc/cart_bloc.dart';
+import '../../../cart/page/bloc/cart_state.dart';
 
 class DeliveryHeader extends StatelessWidget {
   final VoidCallback? onMenuTap;
@@ -94,17 +98,9 @@ class DeliveryHeader extends StatelessWidget {
           ),
         ),
         
-        // Notification Icon
+        // CartIcon
         InkWell(
-          onTap: onNotificationTap ?? () {
-            // Default action if no callback provided
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Notifications'),
-                duration: Duration(seconds: 1),
-              ),
-            );
-          },
+          onTap: () => context.push(RoutersPath.cart),
           borderRadius: BorderRadius.circular(20),
           child: Stack(
             children: [
@@ -127,27 +123,34 @@ class DeliveryHeader extends StatelessWidget {
                   ),
                 ),
               ),
-              Positioned(
-                top: 0,
-                right: 0,
-                child: Container(
-                  width: 18,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Center(
-                    child: Text(
-                      '2',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
+              BlocBuilder<CartBloc, CartState>(
+                builder: (context, state) {
+                  if (state is CartLoaded && state.items.isNotEmpty) {
+                    return Positioned(
+                      top: 0,
+                      right: 0,
+                      child: Container(
+                        width: 18,
+                        height: 18,
+                        decoration: BoxDecoration(
+                          color: AppColors.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: Text(
+                            state.items.length.toString(),
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
               ),
             ],
           ),

@@ -40,7 +40,7 @@ class RestaurantDetailBloc extends Bloc<RestaurantDetailEvent, RestaurantDetailS
             'price': '\$40',
           },
         ],
-      ));
+      ),);
     } catch (e) {
       emit(RestaurantDetailError(e.toString()));
     }

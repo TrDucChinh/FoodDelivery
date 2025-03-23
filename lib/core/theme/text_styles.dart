@@ -5,6 +5,13 @@ import 'app_color.dart';
 class AppTextStyles {
   static const String fontFamily = 'Sen';
 
+  static const TextStyle titleCart = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+    fontFamily: fontFamily,
+  );
+
   static const TextStyle title = TextStyle(
     fontFamily: fontFamily,
     fontSize: 20,
@@ -60,4 +67,64 @@ class AppTextStyles {
     fontWeight: FontWeight.w700,
     color: AppColors.textColor,
   );
+  static const TextStyle editButton = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: AppColors.primary,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle itemPrice = TextStyle(
+    fontSize: 20,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle itemSize = TextStyle(
+    fontSize: 18,
+    color: AppColors.whiteOpacity50,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle quantity = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle sectionTitle = TextStyle(
+    fontSize: 14,
+    color: AppColors.secondaryText,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle address = TextStyle(
+    fontSize: 16,
+    color: AppColors.darkGrey,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle total = TextStyle(
+    fontSize: 30,
+    color: AppColors.darkGrey,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle placeOrder = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: Colors.white,
+    fontFamily: fontFamily,
+  );
+
+  static const TextStyle itemTitleCart = TextStyle(
+    fontSize: 18,
+    color: Colors.white,
+    fontFamily: fontFamily,
+  );
+
+ 
+
 }

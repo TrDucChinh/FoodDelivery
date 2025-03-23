@@ -41,7 +41,7 @@ class MenuItemCard extends StatelessWidget {
           children: [
             // Food Image
             Expanded(
-              flex: 3,
+              flex: 4,
               child: Container(
                 decoration: BoxDecoration(
                   color: AppColors.imagePlaceholder,
@@ -53,9 +53,9 @@ class MenuItemCard extends StatelessWidget {
             ),
             // Food Info
             Expanded(
-              flex: 2,
+              flex: 3,
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(6.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -68,7 +68,7 @@ class MenuItemCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
                       restaurant,
                       style: TextStyle(
@@ -78,12 +78,12 @@ class MenuItemCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 4),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '\$$price',
+                          price,
                           style: TextStyle(
                             fontSize: fontSize,
                             fontWeight: FontWeight.w600,
@@ -93,7 +93,7 @@ class MenuItemCard extends StatelessWidget {
                         InkWell(
                           onTap: onAddTap,
                           child: Container(
-                            padding: const EdgeInsets.all(8),
+                            padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,

@@ -9,8 +9,13 @@ class LoadFoodDetail extends FoodDetailEvent {
 class UpdateQuantity extends FoodDetailEvent {
   final String foodId;
   final int quantity;
+  final String? selectedSize;
 
-  UpdateQuantity(this.foodId, this.quantity);
+  UpdateQuantity(
+    this.foodId,
+    this.quantity, {
+    this.selectedSize,
+  });
 }
 
 class AddToCart extends FoodDetailEvent {
