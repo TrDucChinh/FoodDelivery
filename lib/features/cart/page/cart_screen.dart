@@ -6,6 +6,7 @@ import 'package:food_delivery_app/features/cart/page/bloc/cart_bloc.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_event.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_state.dart';
 import 'package:food_delivery_app/features/cart/page/widgets/cart_item.dart';
+import 'package:food_delivery_app/features/order/page/bloc/order_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/routes/app_routers.dart';
@@ -252,14 +253,17 @@ class _CartScreenViewState extends State<CartScreenView> {
                           ],
                         ),
                         const SizedBox(height: 32),
-
-                        // Place Order Button
                         GestureDetector(
                           onTap: () async {
                             if (context.mounted) {
-                              context.push(RoutersPath.finishOrder);
+                              if (context.mounted) {
+                                context.push(RoutersPath.finishOrder);
+                              }
+                              context.read<CartBloc>().add(
+                                CartOrderPlaced(context.read<OrderBloc>()),
+                              );
+                  
                             }
-                            context.read<CartBloc>().add(CartOrderPlaced());
                           },
                           child: Container(
                             width: double.infinity,

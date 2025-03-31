@@ -23,7 +23,7 @@ import 'features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
 import 'features/food_detail/bloc/food_detail_bloc.dart';
 import 'features/food_detail/data/food_detail_repository.dart';
 import 'features/cart/page/bloc/cart_bloc.dart';
-import 'features/cart/page/bloc/cart_event.dart';
+import 'core/bloc/app_bloc_provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -48,12 +48,7 @@ class MyApp extends StatelessWidget {
     SizeConfig().init(context);
 
     AppStatusBar.instance.setDarkStatusBar();
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider<CartBloc>(
-          create: (context) => CartBloc()..add(CartStarted()),
-        ),
-      ],
+    return AppBlocProvider(
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider(create: (context) => RestaurantRepository()),

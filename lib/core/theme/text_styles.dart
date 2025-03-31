@@ -125,6 +125,39 @@ class AppTextStyles {
     fontFamily: fontFamily,
   );
 
+  static const TextStyle titleOrder = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 17,
+    fontWeight: FontWeight.w700,
+    color: AppColors.primary,
+  );
+
+  static const TextStyle restaurantName = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: AppColors.primary,
+  );
+
+  static const TextStyle orderNumber = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    color: AppColors.gray,
+    decoration: TextDecoration.underline,
+  );
+
+  static const TextStyle priceOder = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 14,
+    fontWeight: FontWeight.w700,
+    color: AppColors.primary,
+  );
+
+  static const TextStyle details = TextStyle(
+    fontFamily: fontFamily,
+    fontSize: 12,
+    color: AppColors.grey,
+  );
  
 
 }

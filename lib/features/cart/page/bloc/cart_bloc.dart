@@ -1,7 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../models/cart_item_model.dart';
+import '../../../order/page/bloc/order_event.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
+import '../../../../models/order_model.dart';
 
 class CartBloc extends Bloc<CartEvent, CartState> {
   final List<CartItem> _items = [];
@@ -136,14 +138,20 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   void _onOrderPlaced(CartOrderPlaced event, Emitter<CartState> emit) {
     if (state is CartLoaded) {
       try {
-        // Clear the cart after placing the order
+        final currentState = state as CartLoaded;
+        // Create order from cart items
+        final order = Order.fromCartItems(List.from(_items));
+        // Clear the cart
         _items.clear();
+        // Emit empty cart state
         emit(
           CartLoaded(
             items: [],
-            deliveryAddress: (state as CartLoaded).deliveryAddress,
+            deliveryAddress: currentState.deliveryAddress,
           ),
         );
+        // Add order to OrderBloc
+        event.orderBloc.add(OrderAdded(order));
       } catch (e) {
         emit(CartError(message: e.toString()));
       }

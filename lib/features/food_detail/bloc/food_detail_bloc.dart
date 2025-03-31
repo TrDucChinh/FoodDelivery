@@ -58,6 +58,7 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
           quantity: currentState.quantity,
           size: currentState.selectedSize,
           imageUrl: currentState.food.imageUrl,
+          restaurant: currentState.food.restaurant,
         );
         
         await repository.addToCart(cartItem);

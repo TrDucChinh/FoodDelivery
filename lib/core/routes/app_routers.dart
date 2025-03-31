@@ -10,4 +10,5 @@ class RoutersPath {
   static const String foodDetail = '/food-detail/:id';
   static const String cart = '/cart';
   static const String finishOrder = '/finish-order';
+  static const String historyOrder = '/history-order';
 }

@@ -20,4 +20,17 @@ class AppColors {
   static const Color whiteOpacity10 = Color(0x1AFFFFFF);
   static const Color whiteOpacity20 = Color(0x33FFFFFF);
   static const Color whiteOpacity50 = Color(0x80FFFFFF);
+  
+  
+}
+
+
+class AppSpacing {
+  static const double screenPadding = 24.0;
+  static const double screenPaddingSmall = 16.0;
+  static const double itemSpacing = 21.0;
+  static const double itemPadding = 21.0;
+  static const double itemGap = 14.0;
+  static const double headerSpacing = 85.0;
+  static const double headerSpacingSmall = 65.0;
 }

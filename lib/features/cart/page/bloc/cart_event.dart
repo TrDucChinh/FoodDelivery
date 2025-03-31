@@ -1,4 +1,6 @@
+
 import '../../../../models/cart_item_model.dart';
+import '../../../order/page/bloc/order_bloc.dart';
 
 abstract class CartEvent {}
 
@@ -28,4 +30,8 @@ class CartItemDecremented extends CartEvent {
   CartItemDecremented(this.itemId);
 }
 
-class CartOrderPlaced extends CartEvent {}
+class CartOrderPlaced extends CartEvent {
+  final OrderBloc orderBloc;
+
+  CartOrderPlaced(this.orderBloc);
+}

@@ -53,7 +53,7 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 24),
                     child: TextButton(
                       onPressed: () {
-                        context.go(RoutersPath.home);
+                        context.go(RoutersPath.historyOrder);
                       },
                       style: TextButton.styleFrom(
                         backgroundColor: AppColors.primary,
@@ -66,7 +66,7 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                         ),
                       ),
                       child: Text(
-                        'BACK TO HOME',
+                        'GO TO MY ORDERS',
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: screenWidth * 0.045,

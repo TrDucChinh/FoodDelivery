@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_delivery_app/features/cart/page/widgets/congratulations.dart';
+import 'package:food_delivery_app/features/order/page/orders_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/page/confirm_send_mail.dart';
 import '../../features/auth/page/forgot_password.dart';
@@ -83,7 +84,11 @@ final router = GoRouter(
     ),
     GoRoute(
       path: RoutersPath.finishOrder,
-      builder: (context, state) => const  PaymentSuccessfulScreen(),
+      builder: (context, state) => const PaymentSuccessfulScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.historyOrder,
+      builder: (context, state) => const OrdersScreen(),
     ),
   ],
 );
