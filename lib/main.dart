@@ -93,7 +93,6 @@ class MyApp extends StatelessWidget {
           child: Builder(
             builder: (context) {
               SizeConfig().init(context);
-
               return BlocBuilder<RemeberCubit, bool>(
                 builder: (context, state) => MaterialApp.router(
                   debugShowCheckedModeBanner: false,

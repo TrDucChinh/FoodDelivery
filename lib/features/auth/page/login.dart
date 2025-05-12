@@ -1,3 +1,5 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -43,10 +45,21 @@ class _LoginPageState extends State<LoginPage> {
 
   void _validateAndLogin(BuildContext context) {
     if (_formKey.currentState!.validate()) {
-      // Nếu tất cả input hợp lệ
-      print('Login successful!');
-
-      /// Thực hiện logic đăng nhập ở đây...
+      FirebaseAuth.instance
+          .signInWithEmailAndPassword(
+        email: _emailController.text.trim(),
+        password: _passwordController.text.trim(),
+      )
+          .then((userCredential) {
+        // Handle successful login
+        context.go(RoutersPath.home);
+      }).catchError((error) {
+        // Handle login error
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Login failed: $error')),
+        );
+      });
+      _clearForm();
     }
   }
 
@@ -182,8 +195,8 @@ class _LoginPageState extends State<LoginPage> {
                             minimumSize: Size(double.infinity, 62),
                           ),
                           onPressed: () {
-                            // _validateAndLogin(context);
-                            context.go(RoutersPath.home);
+                            _validateAndLogin(context);
+                            // context.go(RoutersPath.home);
                           },
                           child: Text(
                             'LOG IN',

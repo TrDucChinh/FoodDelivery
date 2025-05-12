@@ -1,4 +1,7 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
+import 'package:food_delivery_app/models/user.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../../common/utils/validate.dart';
@@ -41,7 +44,8 @@ class _RegisterPageState extends State<RegisterPage> {
 
   void _validateAndSubmit(BuildContext context) {
     if (_formKey.currentState!.validate()) {
-      print('Name: ${_nameController.text}');
+      createUserWithEmailAndPassword();
+      _formClear();
     }
   }
 
@@ -54,6 +58,61 @@ class _RegisterPageState extends State<RegisterPage> {
     _email.unfocus();
     _pas.unfocus();
     _conPas.unfocus();
+  }
+
+  Future<void> createUserWithEmailAndPassword() async {
+    try {
+      final String name = _nameController.text.trim();
+      final String email = _emailController.text.trim();
+      final String password = _passwordController.text.trim();
+      
+      final UserCredential userCredential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+
+      final User? user = userCredential.user;
+      if (user != null) {
+        final FirebaseFirestore firestore = FirebaseFirestore.instance;
+        final userDocRef = firestore.collection('users').doc(user.uid);
+
+        final userData = UserModel(
+          id: user.uid,
+          name: name,
+          email: email,
+          bio: '',
+          phone: '',
+        );
+
+        // Set user data in Firestore
+        await userDocRef.set(userData.toJson());
+        print('User data saved to Firestore: $userData');
+
+        // Show success message
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Registration successful!')),
+          );
+        }
+      }
+    } on FirebaseAuthException catch (e) {
+      print('Firebase Auth Error: ${e.message}');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Registration failed: ${e.message}')),
+        );
+      }
+    } catch (e) {
+      print('Error saving user data: $e');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('An error occurred during registration'),
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -189,7 +248,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         SizedBox(
                           height: 24,
                         ),
-                        CustomSpanText(firstText: 'CONFIRM PASSWORD ', secondText: '*'),
+                        CustomSpanText(
+                            firstText: 'CONFIRM PASSWORD ', secondText: '*'),
                         SizedBox(
                           height: 8,
                         ),
@@ -216,9 +276,8 @@ class _RegisterPageState extends State<RegisterPage> {
                           style: ElevatedButton.styleFrom(
                             minimumSize: const Size(double.infinity, 62),
                           ),
-                          onPressed: () {
+                          onPressed: () async {
                             _validateAndSubmit(context);
-                            _formClear();
                           },
                           child: Text(
                             'SIGN UP',
