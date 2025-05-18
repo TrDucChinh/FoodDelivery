@@ -25,7 +25,6 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   @override
   void initState() {
     super.initState();
-    // Load food details when screen is built if we don't have initial data
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (widget.initialFood == null) {
         context.read<FoodDetailBloc>().add(LoadFoodDetail(widget.foodId));
@@ -117,7 +116,12 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                   left: 0,
                   right: 0,
                   child: CartSection(
+                    restaurant: food.restaurant,
+                    foodId: food.id,
+                    foodName: food.name,
+                    imageUrl: food.imageUrl,
                     price: food.price,
+                    size: state.selectedSize,
                     quantity: state.quantity,
                     onQuantityChanged: (value) {
                       context.read<FoodDetailBloc>().add(
@@ -305,6 +309,4 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
       ),
     );
   }
-
-
 }

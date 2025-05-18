@@ -44,7 +44,7 @@ class RestaurantViewScreen extends StatelessWidget {
               // Filter menu items based on selected category
               final selectedCategory = state.categories[state.selectedCategoryIndex];
               final filteredMenuItems = state.menuItems.where((item) => 
-                item['category'] == selectedCategory
+                item['category'] == selectedCategory,
               ).toList();
 
               return CustomScrollView(

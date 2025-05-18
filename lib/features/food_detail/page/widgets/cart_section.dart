@@ -1,20 +1,65 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:food_delivery_app/core/theme/app_color.dart';
-
 
 class CartSection extends StatelessWidget {
   final double price;
   final int quantity;
   final Function(int) onQuantityChanged;
   final VoidCallback onAddToCart;
+  final String foodId;
+  final String foodName;
+  final String imageUrl;
+  final String restaurant;
+  final String size;
 
   const CartSection({
+    
     super.key,
     required this.price,
     required this.quantity,
     required this.onQuantityChanged,
     required this.onAddToCart,
+    required this.foodId,
+    required this.foodName,
+    required this.imageUrl,
+    required this.restaurant,
+    required this.size,
   });
+
+  Future<void> _addToCart() async {
+    try {
+      final currentUser = FirebaseAuth.instance.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      final cartItem = {
+        'foodId': foodId,
+        'foodName': foodName,
+        'price': price,
+        'quantity': quantity,
+        'imageUrl': imageUrl,
+        'size': size,
+        'addedAt': FieldValue.serverTimestamp(),
+        'restaurant': restaurant,
+      };
+
+      // Add to user's cart in Firestore
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(currentUser.uid)
+          .collection('carts')
+          .doc(foodId)
+          .set(cartItem, SetOptions(merge: true));
+
+      onAddToCart();
+    } catch (e) {
+      print('Error adding to cart: $e');
+      // TODO: Show error message to user
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +127,7 @@ class CartSection extends StatelessWidget {
               width: double.infinity,
               height: 62,
               child: ElevatedButton(
-                onPressed: onAddToCart,
+                onPressed: _addToCart,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   shape: RoundedRectangleBorder(

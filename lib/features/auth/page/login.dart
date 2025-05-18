@@ -39,6 +39,7 @@ class _LoginPageState extends State<LoginPage> {
         context.go(RoutersPath.home);
       });
     }
+    // If user is null, stay on login screen
   }
 
   @override

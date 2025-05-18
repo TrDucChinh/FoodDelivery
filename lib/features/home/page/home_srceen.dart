@@ -8,7 +8,7 @@ import '../bloc/home/home_bloc.dart';
 import 'widgets/category_card.dart';
 import 'widgets/delivery_header.dart';
 import 'widgets/restaurant_cart.dart';
-import 'widgets/search_bar.dart';
+
 import '../bloc/home/home_event.dart';
 import '../bloc/home/home_state.dart';
 
@@ -116,19 +116,24 @@ class HomeScreen extends StatelessWidget {
                                             height: 2,
                                           ),
                                           children: [
-                                            const TextSpan(text: 'Hey Halal, '),
+                                            TextSpan(
+                                              text: '${state.userData['name']}, ',
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
                                             TextSpan(
                                               text: greeting,
                                               style: const TextStyle(
-                                                  fontWeight: FontWeight.bold,),
+                                                fontWeight: FontWeight.w400,
+                                              ),
                                             ),
                                           ],
                                         ),
                                       );
                                     },
                                   ),
-                                  const SizedBox(height: 16),
-                                  const CustomSearchBar(),
+      
                                   const SizedBox(height: 32),
                                   // Categories Header
                                   Row(
@@ -261,7 +266,6 @@ class HomeScreen extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  const SizedBox(height: 20),
                                   // Restaurants List
                                   AnimatedSize(
                                     duration: const Duration(milliseconds: 300),

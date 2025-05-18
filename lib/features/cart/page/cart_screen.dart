@@ -8,6 +8,7 @@ import 'package:food_delivery_app/features/cart/page/bloc/cart_state.dart';
 import 'package:food_delivery_app/features/cart/page/widgets/cart_item.dart';
 import 'package:food_delivery_app/features/order/page/bloc/order_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:food_delivery_app/models/cart_item_model.dart';
 
 import '../../../core/routes/app_routers.dart';
 
@@ -32,6 +33,31 @@ class CartScreenView extends StatefulWidget {
 
 class _CartScreenViewState extends State<CartScreenView> {
   bool _isEditMode = false;
+  final Map<String, int> _localQuantities = {};
+
+  @override
+  void dispose() {
+    // Sync local quantities with Firestore when leaving the cart
+    if (_localQuantities.isNotEmpty) {
+      context.read<CartBloc>().add(SyncCartQuantities(_localQuantities));
+    }
+    super.dispose();
+  }
+
+  void _updateLocalQuantity(String itemId, int quantity) {
+    setState(() {
+      _localQuantities[itemId] = quantity;
+    });
+  }
+
+  double _calculateTotal(List<CartItem> items) {
+    double total = 0;
+    for (var item in items) {
+      final quantity = _localQuantities[item.id] ?? item.quantity;
+      total += item.price * quantity;
+    }
+    return total;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,6 +129,8 @@ class _CartScreenViewState extends State<CartScreenView> {
                 );
               }
 
+              final total = _calculateTotal(state.items);
+
               return Column(
                 children: [
                   // Header
@@ -111,7 +139,13 @@ class _CartScreenViewState extends State<CartScreenView> {
                     child: Row(
                       children: [
                         GestureDetector(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            // Sync quantities before leaving
+                            if (_localQuantities.isNotEmpty) {
+                              context.read<CartBloc>().add(SyncCartQuantities(_localQuantities));
+                            }
+                            Navigator.pop(context);
+                          },
                           child: const Icon(
                             Icons.chevron_left,
                             color: Colors.white,
@@ -147,15 +181,23 @@ class _CartScreenViewState extends State<CartScreenView> {
                         itemCount: state.items.length,
                         itemBuilder: (context, index) {
                           final item = state.items[index];
+                          final localQuantity = _localQuantities[item.id] ?? item.quantity;
+                          
                           return CartWidget(
-                            item: item,
+                            item: item.copyWith(quantity: localQuantity),
                             isEditMode: _isEditMode,
-                            onIncrement: () => context.read<CartBloc>().add(
-                                  CartItemIncremented(item.id),
-                                ),
-                            onDecrement: () => context.read<CartBloc>().add(
-                                  CartItemDecremented(item.id),
-                                ),
+                            onIncrement: () {
+                              final newQuantity = localQuantity + 1;
+                              _updateLocalQuantity(item.id, newQuantity);
+                            },
+                            onDecrement: () {
+                              if (localQuantity > 1) {
+                                final newQuantity = localQuantity - 1;
+                                _updateLocalQuantity(item.id, newQuantity);
+                              } else {
+                                context.read<CartBloc>().add(CartItemRemoved(item.id));
+                              }
+                            },
                             onDelete: () => context.read<CartBloc>().add(
                                   CartItemRemoved(item.id),
                                 ),
@@ -225,7 +267,7 @@ class _CartScreenViewState extends State<CartScreenView> {
                                 ),
                                 const SizedBox(width: 12),
                                 Text(
-                                  '\$${state.total.toStringAsFixed(0)}',
+                                  '\$${total.toStringAsFixed(0)}',
                                   style: AppTextStyles.total,
                                 ),
                               ],
@@ -256,13 +298,14 @@ class _CartScreenViewState extends State<CartScreenView> {
                         GestureDetector(
                           onTap: () async {
                             if (context.mounted) {
-                              if (context.mounted) {
-                                context.push(RoutersPath.finishOrder);
+                              // Sync quantities before placing order
+                              if (_localQuantities.isNotEmpty) {
+                                context.read<CartBloc>().add(SyncCartQuantities(_localQuantities));
                               }
+                              context.push(RoutersPath.finishOrder);
                               context.read<CartBloc>().add(
                                 CartOrderPlaced(context.read<OrderBloc>()),
                               );
-                  
                             }
                           },
                           child: Container(

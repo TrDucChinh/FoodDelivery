@@ -6,6 +6,7 @@ class CartItem {
   final String size;
   final String imageUrl;
   final String restaurant;
+  
 
   CartItem({
     required this.restaurant,
@@ -15,6 +16,7 @@ class CartItem {
     required this.quantity,
     required this.size,
     required this.imageUrl,
+    
   });
 
   double get total => price * quantity;

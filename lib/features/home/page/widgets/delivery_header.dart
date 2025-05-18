@@ -6,8 +6,9 @@ import '../../../../core/theme/app_color.dart';
 import '../../../../core/routes/app_routers.dart';
 import '../../../cart/page/bloc/cart_bloc.dart';
 import '../../../cart/page/bloc/cart_state.dart';
+import '../../../cart/page/bloc/cart_event.dart';
 
-class DeliveryHeader extends StatelessWidget {
+class DeliveryHeader extends StatefulWidget {
   final VoidCallback? onMenuTap;
   final VoidCallback? onNotificationTap;
 
@@ -18,13 +19,30 @@ class DeliveryHeader extends StatelessWidget {
   });
 
   @override
+  State<DeliveryHeader> createState() => _DeliveryHeaderState();
+}
+
+class _DeliveryHeaderState extends State<DeliveryHeader> {
+  @override
+  void initState() {
+    super.initState();
+    // Load cart items when widget is initialized
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final cartBloc = context.read<CartBloc>();
+      if (cartBloc.state is! CartLoaded) {
+        cartBloc.add(CartStarted());
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         // Hamburger Menu
         InkWell(
-          onTap: onMenuTap ?? () {
+          onTap: widget.onMenuTap ?? () {
             // Default action if no callback provided
             // Scaffold.of(context).openDrawer();
             ScaffoldMessenger.of(context).showSnackBar(
@@ -124,6 +142,12 @@ class DeliveryHeader extends StatelessWidget {
                 ),
               ),
               BlocBuilder<CartBloc, CartState>(
+                buildWhen: (previous, current) {
+                  if (previous is CartLoaded && current is CartLoaded) {
+                    return previous.items.length != current.items.length;
+                  }
+                  return true;
+                },
                 builder: (context, state) {
                   if (state is CartLoaded && state.items.isNotEmpty) {
                     return Positioned(

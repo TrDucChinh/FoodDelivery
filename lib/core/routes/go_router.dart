@@ -11,7 +11,7 @@ import '../../features/result_search/bloc/food_bloc.dart';
 import '../../features/result_search/bloc/food_event.dart';
 import '../../features/result_search/data/food_repository.dart';
 import '../../features/result_search/page/food_item.dart';
-import '../../features/search/page/search_screen.dart';
+
 import '../../features/restaurant_detail/page/restaurant_details_screen.dart';
 import '../../features/food_detail/page/food_detail_screen.dart';
 import '../../features/food_detail/bloc/food_detail_bloc.dart';
@@ -43,10 +43,7 @@ final router = GoRouter(
       path: RoutersPath.home,
       builder: (context, state) => const HomeScreen(),
     ),
-    GoRoute(
-      path: RoutersPath.search,
-      builder: (context, state) => const SearchScreen(),
-    ),
+
     GoRoute(
       path: '/food-search/:query',
       name: 'foodSearch',
