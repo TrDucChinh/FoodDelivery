@@ -42,9 +42,9 @@ class _RegisterPageState extends State<RegisterPage> {
     super.dispose();
   }
 
-  void _validateAndSubmit(BuildContext context) {
-    if (_formKey.currentState!.validate()) {
-      createUserWithEmailAndPassword();
+  void _validateAndSubmit(BuildContext context) async {
+    if (_formKey.currentState!.validate())  {
+     await  createUserWithEmailAndPassword(context);
       _formClear();
     }
   }
@@ -60,60 +60,58 @@ class _RegisterPageState extends State<RegisterPage> {
     _conPas.unfocus();
   }
 
-  Future<void> createUserWithEmailAndPassword() async {
-    try {
-      final String name = _nameController.text.trim();
-      final String email = _emailController.text.trim();
-      final String password = _passwordController.text.trim();
-      
-      final UserCredential userCredential =
-          await FirebaseAuth.instance.createUserWithEmailAndPassword(
+  Future<void> createUserWithEmailAndPassword(BuildContext context) async {
+  try {
+    final String name = _nameController.text.trim();
+    final String email = _emailController.text.trim();
+    final String password = _passwordController.text.trim();
+    
+    final UserCredential userCredential =
+        await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      email: email,
+      password: password,
+    );
+
+    final User? user = userCredential.user;
+    if (user != null) {
+      final FirebaseFirestore firestore = FirebaseFirestore.instance;
+      final userDocRef = firestore.collection('users').doc(user.uid);
+
+      final userData = UserModel(
+        id: user.uid,
+        name: name,
         email: email,
-        password: password,
+        bio: '',
+        phone: '',
       );
 
-      final User? user = userCredential.user;
-      if (user != null) {
-        final FirebaseFirestore firestore = FirebaseFirestore.instance;
-        final userDocRef = firestore.collection('users').doc(user.uid);
+      await userDocRef.set(userData.toJson());
+      print('User data saved to Firestore: $userData');
 
-        final userData = UserModel(
-          id: user.uid,
-          name: name,
-          email: email,
-          bio: '',
-          phone: '',
-        );
-
-        // Set user data in Firestore
-        await userDocRef.set(userData.toJson());
-        print('User data saved to Firestore: $userData');
-
-        // Show success message
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Registration successful!')),
-          );
-        }
-      }
-    } on FirebaseAuthException catch (e) {
-      print('Firebase Auth Error: ${e.message}');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Registration failed: ${e.message}')),
-        );
-      }
-    } catch (e) {
-      print('Error saving user data: $e');
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('An error occurred during registration'),
-          ),
+          const SnackBar(content: Text('Registration successful!')),
         );
       }
     }
+  } on FirebaseAuthException catch (e) {
+    print('Firebase Auth Error: ${e.message}');
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registration failed: ${e.message}')),
+      );
+    }
+  } catch (e) {
+    print('Error saving user data: $e');
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('An error occurred during registration'),
+        ),
+      );
+    }
   }
+}
 
   @override
   Widget build(BuildContext context) {

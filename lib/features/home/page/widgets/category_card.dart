@@ -18,14 +18,15 @@ class CategoryCard extends StatelessWidget {
     final isTablet = screenWidth > 600;
     final isLargeTablet = screenWidth > 900;
 
-    final cardSize = isLargeTablet ? 160.0 : (isTablet ? 140.0 : 122.0);
-    final imageSize = cardSize * 0.8;
-    final imageHeight = imageSize * 0.85;
-    final spacing = isTablet ? 16.0 : 14.0;
+    final cardSize = isLargeTablet ? 160.0 : (isTablet ? 140.0 : 120.0);
+    final imageSize = cardSize * 0.75;
+    final imageHeight = imageSize * 0.8;
+    final spacing = isTablet ? 12.0 : 10.0;
 
     return GestureDetector(
       onTap: onTap,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Container(
             width: cardSize,
@@ -55,10 +56,13 @@ class CategoryCard extends StatelessWidget {
             title,
             style: TextStyle(
               color: Color(0xFF32343E),
-              fontSize: isLargeTablet ? 22 : (isTablet ? 20 : 18),
+              fontSize: isLargeTablet ? 20 : (isTablet ? 18 : 16),
               fontFamily: 'Sen',
               fontWeight: FontWeight.w700,
             ),
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),

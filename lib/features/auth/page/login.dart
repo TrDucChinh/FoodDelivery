@@ -27,6 +27,22 @@ class _LoginPageState extends State<LoginPage> {
   final FocusNode _passwordFocusNode = FocusNode();
 
   @override
+  void initState() {
+    super.initState();
+    _checkCurrentUser();
+  }
+
+  void _checkCurrentUser() {
+    final user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      // User is already logged in, navigate to home
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        context.go(RoutersPath.home);
+      });
+    }
+  }
+
+  @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
@@ -212,7 +228,7 @@ class _LoginPageState extends State<LoginPage> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              'Don’t have an account?',
+                              'Dont have an account?',
                               style: GoogleFonts.sen().copyWith(
                                 color: AppColors.grey,
                                 fontSize: 16,
