@@ -10,6 +10,7 @@ class FoodBloc extends Bloc<FoodEvent, FoodState> {
     on<LoadFood>(_onLoadFood);
     on<RefreshFood>(_onRefreshFood);
     on<SearchFood>(_onSearchFood);
+    on<LoadFoodByCategory>(_onLoadFoodByCategory);
   }
 
   Future<void> _onLoadFood(
@@ -57,6 +58,25 @@ class FoodBloc extends Bloc<FoodEvent, FoodState> {
     try {
       final foods = await repository.searchFoods(event.keyword);
       final restaurants = await repository.searchRestaurants(event.keyword);
+      emit(
+        FoodLoaded(
+          popularFood: foods,
+          openRestaurants: restaurants,
+        ),
+      );
+    } catch (e) {
+      emit(FoodError(e.toString()));
+    }
+  }
+
+  Future<void> _onLoadFoodByCategory(
+    LoadFoodByCategory event,
+    Emitter<FoodState> emit,
+  ) async {
+    emit(FoodLoading());
+    try {
+      final foods = await repository.getFoodsByCategory(event.category);
+      final restaurants = await repository.getOpenRestaurantsByCategory(event.category);
       emit(
         FoodLoaded(
           popularFood: foods,

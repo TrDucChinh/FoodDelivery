@@ -16,7 +16,7 @@ class FoodItem extends StatelessWidget {
 
   const FoodItem({
     super.key,
-    this.query = '',//
+    this.query = '',
   });
 
   @override
@@ -31,7 +31,11 @@ class FoodItem extends StatelessWidget {
       body: BlocBuilder<FoodBloc, FoodState>(
         builder: (context, state) {
           if (state is FoodInitial) {
-            context.read<FoodBloc>().add(LoadFood());
+            if (query.isNotEmpty) {
+              context.read<FoodBloc>().add(LoadFoodByCategory(query));
+            } else {
+              context.read<FoodBloc>().add(LoadFood());
+            }
             return const Center(child: CircularProgressIndicator());
           }
 
@@ -47,7 +51,11 @@ class FoodItem extends StatelessWidget {
                   Text('Error: ${state.message}'),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<FoodBloc>().add(LoadFood());
+                      if (query.isNotEmpty) {
+                        context.read<FoodBloc>().add(LoadFoodByCategory(query));
+                      } else {
+                        context.read<FoodBloc>().add(LoadFood());
+                      }
                     },
                     child: const Text('Retry'),
                   ),
@@ -169,23 +177,21 @@ class FoodItem extends StatelessWidget {
                             const SizedBox(height: 16),
 
                             // List of Restaurants with its own scrolling
-                            SizedBox(
-                              height: 300, // Fixed height for restaurant list
-                              child: ListView.builder(
-                                physics: const AlwaysScrollableScrollPhysics(),
-                                itemCount: state.openRestaurants.length,
-                                itemBuilder: (context, index) {
-                                  final restaurant = state.openRestaurants[index];
-                                  return RestaurantCard(
-                                    imageUrl: restaurant.imageUrl,
-                                    name: restaurant.name,
-                                    categories: restaurant.categories,
-                                    rating: restaurant.rating,
-                                    deliveryFee: restaurant.deliveryFee,
-                                    deliveryTime: restaurant.deliveryTime,
-                                  );
-                                },
-                              ),
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: state.openRestaurants.length,
+                              itemBuilder: (context, index) {
+                                final restaurant = state.openRestaurants[index];
+                                return RestaurantCard(
+                                  imageUrl: restaurant.imageUrl,
+                                  name: restaurant.name,
+                                  categories: restaurant.categories,
+                                  rating: restaurant.rating,
+                                  deliveryFee: restaurant.deliveryFee,
+                                  deliveryTime: restaurant.deliveryTime,
+                                );
+                              },
                             ),
 
                       

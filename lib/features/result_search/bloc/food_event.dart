@@ -9,6 +9,15 @@ abstract class FoodEvent extends Equatable {
 
 class LoadFood extends FoodEvent {}
 
+class LoadFoodByCategory extends FoodEvent {
+  final String category;
+  
+  const LoadFoodByCategory(this.category);
+
+  @override
+  List<Object> get props => [category];
+}
+
 class RefreshFood extends FoodEvent {}
 
 class SearchFood extends FoodEvent {
