@@ -6,9 +6,9 @@ class Food {
   final double rating;
   final String restaurant;
   final String imageUrl;
-  final List<String> ingredients;
   final String? category;
-  final Map<String, String>? nutritionInfo;
+  final String? deliveryFee;
+  final String? deliveryTime;
 
   Food({
     required this.id,
@@ -18,9 +18,9 @@ class Food {
     required this.rating,
     required this.restaurant,
     required this.imageUrl,
-    required this.ingredients,
     this.category,
-    this.nutritionInfo,
+    this.deliveryFee,
+    this.deliveryTime,
   });
 
   factory Food.fromJson(Map<String, dynamic> json) {
@@ -32,9 +32,9 @@ class Food {
       price: (json['price'] as num).toDouble(),
       rating: (json['rating'] as num).toDouble(),
       category: json['category'] as String?,
-      ingredients: List<String>.from(json['ingredients'] as List),
-      nutritionInfo: Map<String, String>.from(json['nutritionInfo'] as Map),
       restaurant: json['restaurant'] as String,
+      deliveryFee: json['deliveryFee'] as String?,
+      deliveryTime: json['deliveryTime'] as String?,
     );
   }
 }

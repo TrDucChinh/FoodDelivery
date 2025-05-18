@@ -192,9 +192,8 @@ class RestaurantViewScreen extends StatelessWidget {
                                 imageUrl: menuItem['imageUrl'] ?? '',
                                 rating: menuItem['rating'] ?? 0.0,
                                 description: menuItem['description'] ?? '',
-                                ingredients: menuItem['ingredients'] ?? [],
                                 category: menuItem['category'] ?? 'Food',
-                                nutritionInfo: menuItem['nutritionInfo'] ?? {},
+          
                               ),
                             );
                           },

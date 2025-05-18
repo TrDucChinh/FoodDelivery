@@ -11,7 +11,12 @@ import '../../../models/food.dart';
 
 class FoodDetailScreen extends StatefulWidget {
   final String foodId;
-  const FoodDetailScreen({super.key, required this.foodId});
+  final Food? initialFood;
+  const FoodDetailScreen({
+    super.key, 
+    required this.foodId,
+    this.initialFood,
+  });
 
   @override
   State<FoodDetailScreen> createState() => _FoodDetailScreenState();
@@ -21,9 +26,13 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
   @override
   void initState() {
     super.initState();
-    // Load food details when screen is built
+    // Load food details when screen is built if we don't have initial data
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<FoodDetailBloc>().add(LoadFoodDetail(widget.foodId));
+      if (widget.initialFood == null) {
+        context.read<FoodDetailBloc>().add(LoadFoodDetail(widget.foodId));
+      } else {
+        context.read<FoodDetailBloc>().add(LoadFoodDetailWithData(widget.initialFood!));
+      }
     });
   }
 
@@ -97,9 +106,7 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
                             _buildDescription(context, food),
                             const SizedBox(height: 30),
                             _buildSizeSelector(context, state),
-                            const SizedBox(height: 30),
-                            _buildIngredientsSection(context, food),
-                            const SizedBox(height: 184), // Space for cart section
+                            const SizedBox(height: 200),
                           ],
                         ),
                       ),
@@ -196,21 +203,27 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
 
   Widget _buildInfoRow(BuildContext context, Food food) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         _buildInfoItem(icon: Icons.star, text: food.rating.toString()),
-        const SizedBox(width: 36),
-        _buildInfoItem(icon: Icons.local_shipping, text: 'Free'),
-        const SizedBox(width: 36),
-        _buildInfoItem(icon: Icons.timer, text: '20 min'),
+        _buildInfoItem(
+          icon: Icons.local_shipping, 
+          text: food.deliveryFee ?? 'Free',
+        ),
+        _buildInfoItem(
+          icon: Icons.timer, 
+          text: food.deliveryTime ?? '20 min',
+        ),
       ],
     );
   }
 
   Widget _buildInfoItem({required IconData icon, required String text}) {
     return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, color: AppColors.primary),
-        const SizedBox(width: 8),
+        Icon(icon, color: AppColors.primary, size: 20),
+        const SizedBox(width: 4),
         Text(
           text,
           style: const TextStyle(
@@ -294,34 +307,5 @@ class _FoodDetailScreenState extends State<FoodDetailScreen> {
     );
   }
 
-  Widget _buildIngredientsSection(BuildContext context, Food food) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'INGREDIENTS',
-          style: TextStyle(
-            color: AppColors.darkGrey,
-            fontFamily: 'Sen',
-            fontSize: 13,
-            letterSpacing: 0.26,
-          ),
-        ),
-        const SizedBox(height: 20),
-        GridView.count(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          crossAxisCount: 5,
-          mainAxisSpacing: 19,
-          crossAxisSpacing: 19,
-          children: List.generate(
-            food.ingredients.length,
-            (index) => IngredientItem(
-              name: food.ingredients[index],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+
 }

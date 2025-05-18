@@ -1,9 +1,17 @@
+import '../../../models/food.dart';
+
 abstract class FoodDetailEvent {}
 
 class LoadFoodDetail extends FoodDetailEvent {
   final String foodId;
 
   LoadFoodDetail(this.foodId);
+}
+
+class LoadFoodDetailWithData extends FoodDetailEvent {
+  final Food food;
+
+  LoadFoodDetailWithData(this.food);
 }
 
 class UpdateQuantity extends FoodDetailEvent {

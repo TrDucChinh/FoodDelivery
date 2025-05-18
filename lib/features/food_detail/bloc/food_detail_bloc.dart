@@ -9,6 +9,7 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
 
   FoodDetailBloc({required this.repository}) : super(FoodDetailInitial()) {
     on<LoadFoodDetail>(_onLoadFoodDetail);
+    on<LoadFoodDetailWithData>(_onLoadFoodDetailWithData);
     on<UpdateQuantity>(_onUpdateQuantity);
     on<AddToCart>(_onAddToCart);
   }
@@ -29,6 +30,13 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
         ),
       );
     }
+  }
+
+  void _onLoadFoodDetailWithData(
+    LoadFoodDetailWithData event,
+    Emitter<FoodDetailState> emit,
+  ) {
+    emit(FoodDetailLoaded(food: event.food));
   }
 
   void _onUpdateQuantity(

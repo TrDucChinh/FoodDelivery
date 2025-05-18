@@ -19,9 +19,8 @@ class FoodRepository {
           rating: (data['rating'] as num).toDouble(),
           restaurant: data['restaurant'] as String,
           imageUrl: data['imageUrl'] as String,
-          ingredients: List<String>.from(data['ingredients'] as List),
           category: data['category'] as String?,
-          nutritionInfo: Map<String, String>.from(data['nutritionInfo'] as Map),
+
         );
       }).toList();
     } catch (e) {
@@ -47,9 +46,7 @@ class FoodRepository {
           rating: (data['rating'] as num).toDouble(),
           restaurant: data['restaurant'] as String,
           imageUrl: data['imageUrl'] as String,
-          ingredients: List<String>.from(data['ingredients'] as List),
           category: data['category'] as String?,
-          nutritionInfo: Map<String, String>.from(data['nutritionInfo'] as Map),
         );
       }).toList();
     } catch (e) {
@@ -123,9 +120,8 @@ class FoodRepository {
           rating: (data['rating'] as num).toDouble(),
           restaurant: data['restaurant'] as String,
           imageUrl: data['imageUrl'] as String,
-          ingredients: List<String>.from(data['ingredients'] as List),
           category: data['category'] as String?,
-          nutritionInfo: Map<String, String>.from(data['nutritionInfo'] as Map),
+
         );
       }).toList();
     } catch (e) {

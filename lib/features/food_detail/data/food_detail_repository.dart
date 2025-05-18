@@ -1,4 +1,4 @@
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../../models/food.dart';
 import '../../../models/cart_item_model.dart';
 import '../../../features/cart/page/bloc/cart_bloc.dart';
@@ -6,24 +6,56 @@ import '../../../features/cart/page/bloc/cart_event.dart';
 
 class FoodDetailRepository {
   final CartBloc cartBloc;
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
   FoodDetailRepository({required this.cartBloc});
 
   Future<Food> getFoodDetail(String foodId) async {
-    // Simulate API call
-    await Future.delayed(const Duration(seconds: 1));
-    
-    // Return mock data
-    return Food(
-      id: foodId,
-      name: 'Pizza Calzone European',
-      description: 'A delicious pizza with a blend of European flavors.',
-      price: 32.0,
-      rating: 4.5,
-      restaurant: 'Pizza House',
-      imageUrl: 'https://cdn.builder.io/api/v1/image/assets/71093f9007ff4144bc549d768b31ecca/8f7950a77828be7840f0bba6272cdea9fff38a6ddd87e88b5e7e803f728e8e88?placeholderIfAbsent=true',
-      ingredients: ['Cheese', 'Tomato', 'Basil', 'Olive Oil', 'Mushrooms'],
-    );
+    try {
+      final DocumentSnapshot foodDoc = await _firestore
+          .collection('foods')
+          .doc(foodId)
+          .get();
+
+      if (!foodDoc.exists) {
+        throw Exception('Food not found');
+      }
+
+      final data = foodDoc.data() as Map<String, dynamic>;
+      final String restaurantName = data['restaurant'] as String;
+
+      // Get restaurant details
+      final QuerySnapshot restaurantSnapshot = await _firestore
+          .collection('restaurants')
+          .where('name', isEqualTo: restaurantName)
+          .limit(1)
+          .get();
+
+      String? deliveryFee;
+      String? deliveryTime;
+
+      if (restaurantSnapshot.docs.isNotEmpty) {
+        final restaurantData = restaurantSnapshot.docs.first.data() as Map<String, dynamic>;
+        deliveryFee = restaurantData['deliveryFee'] as String;
+        deliveryTime = restaurantData['deliveryTime'] as String;
+      }
+
+      return Food(
+        id: foodDoc.id,
+        name: data['name'] as String,
+        description: data['description'] as String,
+        price: (data['price'] as num).toDouble(),
+        rating: (data['rating'] as num).toDouble(),
+        restaurant: restaurantName,
+        imageUrl: data['imageUrl'] as String,
+        category: data['category'] as String?,
+        deliveryFee: deliveryFee,
+        deliveryTime: deliveryTime,
+      );
+    } catch (e) {
+      print('Error fetching food detail: $e');
+      rethrow;
+    }
   }
 
   Future<void> addToCart(CartItem item) async {
