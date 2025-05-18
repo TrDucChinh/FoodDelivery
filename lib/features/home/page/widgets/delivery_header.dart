@@ -43,14 +43,7 @@ class _DeliveryHeaderState extends State<DeliveryHeader> {
         // Hamburger Menu
         InkWell(
           onTap: widget.onMenuTap ?? () {
-            // Default action if no callback provided
-            // Scaffold.of(context).openDrawer();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Hamburger'),
-                duration: Duration(seconds: 1),
-              ),
-            );
+            context.push(RoutersPath.historyOrder);
           },
           borderRadius: BorderRadius.circular(20),
           child: Container(

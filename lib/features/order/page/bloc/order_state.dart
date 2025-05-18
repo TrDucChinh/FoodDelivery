@@ -1,6 +1,14 @@
+import 'package:equatable/equatable.dart';
+
 import '../../../../models/order_model.dart';
 
-abstract class OrderState {}
+
+abstract class OrderState extends Equatable {
+  const OrderState();
+
+  @override
+  List<Object?> get props => [];
+}
 
 class OrderInitial extends OrderState {}
 
@@ -8,10 +16,18 @@ class OrderLoading extends OrderState {}
 
 class OrderLoaded extends OrderState {
   final List<Order> orders;
-  OrderLoaded({required this.orders});
+
+  const OrderLoaded({required this.orders});
+
+  @override
+  List<Object?> get props => [orders];
 }
 
 class OrderError extends OrderState {
   final String message;
-  OrderError({required this.message});
+
+  const OrderError(this.message);
+
+  @override
+  List<Object?> get props => [message];
 } 

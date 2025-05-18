@@ -58,7 +58,7 @@ class PaymentSuccessfulScreen extends StatelessWidget {
                       style: TextButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         padding: EdgeInsets.symmetric(
-                          horizontal: screenWidth * 0.15,
+                          horizontal: screenWidth * 0.1,
                           vertical: screenHeight * 0.02,
                         ),
                         shape: RoundedRectangleBorder(

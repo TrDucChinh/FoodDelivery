@@ -198,10 +198,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       if (state is CartLoaded) {
         final currentState = state as CartLoaded;
         
-        // Create order from cart items
-        // final order = Order.fromCartItems(currentState.items);
-        
-        // Clear the cart in Firestore
+
         final cartSnapshot = await _firestore
             .collection('users')
             .doc(currentUser.uid)
@@ -222,8 +219,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           ),
         );
 
-        // Add order to OrderBloc
-        // event.orderBloc.add(OrderAdded(order));
+    
       }
     } catch (e) {
       emit(CartError(message: e.toString()));

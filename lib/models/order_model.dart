@@ -1,23 +1,38 @@
+import 'package:equatable/equatable.dart';
 import 'cart_item_model.dart';
 
-class Order {
+class Order extends Equatable {
   final String id;
   final String restaurantName;
   final String orderNumber;
   final double price;
-  final String date;
-  final String itemCount;
-  final List<CartItem> items;
+  final DateTime date;
+  final int itemCount;
+  final String status;
+  final List<Map<String, dynamic>> items;
 
-  Order({
+  const Order({
     required this.id,
     required this.restaurantName,
     required this.orderNumber,
     required this.price,
     required this.date,
     required this.itemCount,
+    required this.status,
     required this.items,
   });
+
+  @override
+  List<Object?> get props => [
+        id,
+        restaurantName,
+        orderNumber,
+        price,
+        date,
+        itemCount,
+        status,
+        items,
+      ];
 
   factory Order.fromCartItems(List<CartItem> items) {
     final now = DateTime.now();
@@ -28,9 +43,10 @@ class Order {
       restaurantName: items.first.restaurant,
       orderNumber: DateTime.now().millisecondsSinceEpoch.toString().substring(0, 6),
       price: items.fold(0, (sum, item) => sum + (item.price * item.quantity)),
-      date: date,
-      itemCount: items.length.toString().padLeft(2, '0'),
-      items: items,
+      date: DateTime.parse(date),
+      itemCount: items.length,
+      status: 'Pending',
+      items: items.map((item) => item.toJson()).toList(),
     );
   }
 
@@ -45,9 +61,10 @@ class Order {
       'restaurantName': restaurantName,
       'orderNumber': orderNumber,
       'price': price,
-      'date': date,
-      'itemCount': itemCount,
-      'items': items.map((item) => item.toJson()).toList(),
+      'date': date.toIso8601String(),
+      'itemCount': itemCount.toString().padLeft(2, '0'),
+      'status': status,
+      'items': items,
     };
   }
 
@@ -57,11 +74,10 @@ class Order {
       restaurantName: json['restaurantName'] as String,
       orderNumber: json['orderNumber'] as String,
       price: (json['price'] as num).toDouble(),
-      date: json['date'] as String,
-      itemCount: json['itemCount'] as String,
-      items: (json['items'] as List)
-          .map((item) => CartItem.fromJson(item as Map<String, dynamic>))
-          .toList(),
+      date: DateTime.parse(json['date'] as String),
+      itemCount: int.parse(json['itemCount'] as String),
+      status: json['status'] as String,
+      items: json['items'] as List<Map<String, dynamic>>,
     );
   }
 } 

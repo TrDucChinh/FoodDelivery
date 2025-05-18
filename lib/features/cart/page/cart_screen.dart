@@ -6,9 +6,10 @@ import 'package:food_delivery_app/features/cart/page/bloc/cart_bloc.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_event.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_state.dart';
 import 'package:food_delivery_app/features/cart/page/widgets/cart_item.dart';
-import 'package:food_delivery_app/features/order/page/bloc/order_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:food_delivery_app/models/cart_item_model.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 import '../../../core/routes/app_routers.dart';
 
@@ -34,6 +35,8 @@ class CartScreenView extends StatefulWidget {
 class _CartScreenViewState extends State<CartScreenView> {
   bool _isEditMode = false;
   final Map<String, int> _localQuantities = {};
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  final FirebaseAuth _auth = FirebaseAuth.instance;
 
   @override
   void dispose() {
@@ -57,6 +60,75 @@ class _CartScreenViewState extends State<CartScreenView> {
       total += item.price * quantity;
     }
     return total;
+  }
+
+  Future<void> _placeOrder(List<CartItem> items, double total) async {
+    try {
+      final currentUser = _auth.currentUser;
+      if (currentUser == null) {
+        throw Exception('User not authenticated');
+      }
+
+      // Create order document
+      final orderRef = _firestore
+          .collection('users')
+          .doc(currentUser.uid)
+          .collection('orders')
+          .doc();
+
+      // Prepare order data
+      final orderData = {
+        'id': orderRef.id,
+        'restaurantName': items.first.restaurant,
+        'orderNumber': DateTime.now().millisecondsSinceEpoch.toString().substring(0, 6),
+        'price': total,
+        'date': FieldValue.serverTimestamp(),
+        'itemCount': items.length,
+        'status': 'pending',
+        'items': items.map((item) {
+          final quantity = _localQuantities[item.id] ?? item.quantity;
+          return {
+            'foodId': item.id,
+            'foodName': item.title,
+            'price': item.price,
+            'quantity': quantity,
+            'imageUrl': item.imageUrl,
+            'size': item.size,
+            'restaurant': item.restaurant,
+          };
+        }).toList(),
+      };
+
+      // Save order to Firestore
+      await orderRef.set(orderData);
+
+      // Clear cart
+      final cartSnapshot = await _firestore
+          .collection('users')
+          .doc(currentUser.uid)
+          .collection('carts')
+          .get();
+
+      final batch = _firestore.batch();
+      for (var doc in cartSnapshot.docs) {
+        batch.delete(doc.reference);
+      }
+      await batch.commit();
+
+      // Navigate to order confirmation
+      if (mounted) {
+        context.push(RoutersPath.finishOrder);
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error placing order: ${e.toString()}'),
+            backgroundColor: Colors.red,
+          ),
+        );
+      }
+    }
   }
 
   @override
@@ -296,18 +368,7 @@ class _CartScreenViewState extends State<CartScreenView> {
                         ),
                         const SizedBox(height: 32),
                         GestureDetector(
-                          onTap: () async {
-                            if (context.mounted) {
-                              // Sync quantities before placing order
-                              if (_localQuantities.isNotEmpty) {
-                                context.read<CartBloc>().add(SyncCartQuantities(_localQuantities));
-                              }
-                              context.push(RoutersPath.finishOrder);
-                              context.read<CartBloc>().add(
-                                CartOrderPlaced(context.read<OrderBloc>()),
-                              );
-                            }
-                          },
+                          onTap: () => _placeOrder(state.items, total),
                           child: Container(
                             width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 20),

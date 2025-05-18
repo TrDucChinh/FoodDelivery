@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_color.dart';
-import '../../../../core/theme/text_styles.dart';
+import 'package:food_delivery_app/core/theme/app_color.dart';
+import 'package:intl/intl.dart';
 
 class OrderItem extends StatelessWidget {
   final String restaurantName;
   final String orderNumber;
   final double price;
-  final String date;
-  final String itemCount;
+  final DateTime date;
+  final int itemCount;
+  final String status;
 
   const OrderItem({
     super.key,
@@ -16,92 +17,110 @@ class OrderItem extends StatelessWidget {
     required this.price,
     required this.date,
     required this.itemCount,
+    this.status = 'pending',
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(bottom: AppSpacing.itemPadding),
-      decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(
-            color: AppColors.divider,
-            width: 1,
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
           ),
-        ),
+        ],
       ),
-      child: Row(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 60,
-            height: 60,
-            decoration: BoxDecoration(
-              color: AppColors.imagePlaceholder,
-              borderRadius: BorderRadius.circular(8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                restaurantName,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  color: _getStatusColor(status).withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  status.toUpperCase(),
+                  style: TextStyle(
+                    color: _getStatusColor(status),
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'Order #$orderNumber',
+            style: TextStyle(
+              fontSize: 14,
+              color: AppColors.textColor.withOpacity(0.7),
             ),
           ),
-          const SizedBox(width: AppSpacing.itemGap),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      restaurantName,
-                      style: AppTextStyles.restaurantName,
-                    ),
-                    Text(
-                      '#$orderNumber',
-                      style: AppTextStyles.orderNumber,
-                    ),
-                  ],
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                '${itemCount} items',
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textColor.withOpacity(0.7),
                 ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Text(
-                      '\$$price',
-                      style: AppTextStyles.price,
-                    ),
-                    const SizedBox(width: 14),
-                    Container(
-                      width: 1,
-                      height: 16,
-                      color: AppColors.lightGrey,
-                    ),
-                    const SizedBox(width: 14),
-                    Row(
-                      children: [
-                        Text(
-                          date,
-                          style: AppTextStyles.details,
-                        ),
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 4,
-                          height: 4,
-                          decoration: const BoxDecoration(
-                            color: AppColors.grey,
-                            shape: BoxShape.circle,
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '$itemCount Items',
-                          style: AppTextStyles.details,
-                        ),
-                      ],
-                    ),
-                  ],
+              ),
+              Text(
+                '\$${price.toStringAsFixed(2)}',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            DateFormat('MMM dd, yyyy • HH:mm').format(date),
+            style: TextStyle(
+              fontSize: 14,
+              color: AppColors.textColor.withOpacity(0.7),
             ),
           ),
         ],
       ),
     );
+  }
+
+  Color _getStatusColor(String status) {
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return Colors.orange;
+      case 'processing':
+        return Colors.blue;
+      case 'completed':
+        return Colors.green;
+      case 'cancelled':
+        return Colors.red;
+      default:
+        return Colors.grey;
+    }
   }
 }

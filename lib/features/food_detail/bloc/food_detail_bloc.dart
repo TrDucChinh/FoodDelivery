@@ -21,7 +21,13 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
     try {
       emit(FoodDetailLoading());
       final food = await repository.getFoodDetail(event.foodId);
-      emit(FoodDetailLoaded(food: food));
+      emit(
+        FoodDetailLoaded(
+          food: food,
+          quantity: 1,
+          selectedSize: '14"',
+        ),
+      );
     } catch (e) {
       emit(
         FoodDetailError(
@@ -36,7 +42,13 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
     LoadFoodDetailWithData event,
     Emitter<FoodDetailState> emit,
   ) {
-    emit(FoodDetailLoaded(food: event.food));
+    emit(
+      FoodDetailLoaded(
+        food: event.food,
+        quantity: 1,
+        selectedSize: '14"',
+      ),
+    );
   }
 
   void _onUpdateQuantity(
@@ -45,10 +57,12 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
   ) {
     if (state is FoodDetailLoaded) {
       final currentState = state as FoodDetailLoaded;
-      emit(currentState.copyWith(
-        quantity: event.quantity,
-        selectedSize: event.selectedSize,
-      ),);
+      emit(
+        currentState.copyWith(
+          quantity: event.quantity,
+          selectedSize: event.selectedSize,
+        ),
+      );
     }
   }
 
@@ -68,9 +82,9 @@ class FoodDetailBloc extends Bloc<FoodDetailEvent, FoodDetailState> {
           imageUrl: currentState.food.imageUrl,
           restaurant: currentState.food.restaurant,
         );
-        
+
         await repository.addToCart(cartItem);
-        
+
         // Show success state or navigate back
         emit(currentState.copyWith(isAddedToCart: true));
       } catch (e) {
