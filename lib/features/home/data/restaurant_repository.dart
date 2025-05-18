@@ -37,6 +37,7 @@ class RestaurantRepository {
           rating: (data['rating'] as num).toDouble(),
           deliveryFee: data['deliveryFee'] as String,
           deliveryTime: data['deliveryTime'] as String,
+          description: data['description'] as String,
         );
       }).toList();
     } catch (e) {

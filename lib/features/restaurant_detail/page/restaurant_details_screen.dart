@@ -35,12 +35,18 @@ class RestaurantViewScreen extends StatelessWidget {
             if (state is RestaurantDetailLoading) {
               return const Center(child: CircularProgressIndicator());
             }
-            
+
             if (state is RestaurantDetailError) {
               return Center(child: Text(state.message));
             }
 
             if (state is RestaurantDetailLoaded) {
+              // Filter menu items based on selected category
+              final selectedCategory = state.categories[state.selectedCategoryIndex];
+              final filteredMenuItems = state.menuItems.where((item) => 
+                item['category'] == selectedCategory
+              ).toList();
+
               return CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
@@ -50,7 +56,10 @@ class RestaurantViewScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SizedBox(height: MediaQuery.of(context).padding.top + (isTablet ? 30 : 20)),
+                          SizedBox(
+                            height: MediaQuery.of(context).padding.top +
+                                (isTablet ? 30 : 20),
+                          ),
                           // App Bar
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -77,12 +86,13 @@ class RestaurantViewScreen extends StatelessWidget {
                           SizedBox(height: screenWidth * 0.05),
 
                           // Restaurant Image
-                          Container(
-                            width: double.infinity,
-                            height: imageHeight,
-                            decoration: BoxDecoration(
-                              color: AppColors.imagePlaceholder,
-                              borderRadius: BorderRadius.circular(isTablet ? 20 : 15),
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(isTablet ? 20 : 15),
+                            child: Image.network(
+                              state.imageUrl,
+                              height: imageHeight,
+                              width: double.infinity,
+                              fit: BoxFit.cover,
                             ),
                           ),
                           SizedBox(height: screenWidth * 0.05),
@@ -116,7 +126,7 @@ class RestaurantViewScreen extends StatelessWidget {
                               ),
                               _buildStat(
                                 Icons.local_shipping,
-                                state.deliveryType,
+                                state.deliveryFee,
                                 contentFontSize,
                               ),
                               _buildStat(
@@ -135,11 +145,14 @@ class RestaurantViewScreen extends StatelessWidget {
                               children: List.generate(
                                 state.categories.length,
                                 (index) => Padding(
-                                  padding: EdgeInsets.only(right: isTablet ? 15 : 10),
+                                  padding: EdgeInsets.only(
+                                    right: isTablet ? 15 : 10,
+                                  ),
                                   child: CategoryChip(
                                     label: state.categories[index],
                                     isSelected: state.selectedCategoryIndex == index,
-                                    onTap: () => context.read<RestaurantDetailBloc>()
+                                    onTap: () => context
+                                        .read<RestaurantDetailBloc>()
                                         .add(SelectCategoryEvent(index)),
                                     fontSize: contentFontSize,
                                   ),
@@ -149,9 +162,9 @@ class RestaurantViewScreen extends StatelessWidget {
                           ),
                           SizedBox(height: screenWidth * 0.08),
 
-                          // Section Title
+                          // Section Title with filtered count
                           Text(
-                            '${state.categories[state.selectedCategoryIndex]} (${state.menuItems.length})',
+                            '$selectedCategory (${filteredMenuItems.length})',
                             style: TextStyle(
                               fontSize: titleFontSize,
                               fontWeight: FontWeight.w600,
@@ -162,7 +175,7 @@ class RestaurantViewScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  // Menu Items Grid
+                  // Menu Items Grid with filtered items
                   SliverPadding(
                     padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
                     sliver: SliverGrid(
@@ -174,13 +187,15 @@ class RestaurantViewScreen extends StatelessWidget {
                       ),
                       delegate: SliverChildBuilderDelegate(
                         (context, index) => MenuItemCard(
-                          title: state.menuItems[index]['title'],
-                          restaurant: state.menuItems[index]['restaurant'],
-                          price: state.menuItems[index]['price'],
-                          onAddTap: () => context.read<RestaurantDetailBloc>()
-                              .add(AddToCartEvent(state.menuItems[index]['id'])),
+                          imageUrl: filteredMenuItems[index]['imageUrl'] ?? '',
+                          title: filteredMenuItems[index]['title'],
+                          restaurant: filteredMenuItems[index]['restaurant'],
+                          price: filteredMenuItems[index]['price'],
+                          onAddTap: () => context
+                              .read<RestaurantDetailBloc>()
+                              .add(AddToCartEvent(filteredMenuItems[index]['id'])),
                           onTap: () {
-                            final menuItem = state.menuItems[index];
+                            final menuItem = filteredMenuItems[index];
                             context.pushNamed(
                               'foodDetail',
                               pathParameters: {'id': menuItem['id']},
@@ -188,18 +203,19 @@ class RestaurantViewScreen extends StatelessWidget {
                                 id: menuItem['id'].toString(),
                                 name: menuItem['title'],
                                 restaurant: menuItem['restaurant'],
-                                price: double.parse(menuItem['price'].toString().replaceAll(RegExp(r'[^0-9.]'), '')),
+                                price: double.parse(menuItem['price']
+                                    .toString()
+                                    .replaceAll(RegExp(r'[^0-9.]'), ''),),
                                 imageUrl: menuItem['imageUrl'] ?? '',
                                 rating: menuItem['rating'] ?? 0.0,
                                 description: menuItem['description'] ?? '',
                                 category: menuItem['category'] ?? 'Food',
-          
                               ),
                             );
                           },
                           fontSize: contentFontSize,
                         ),
-                        childCount: state.menuItems.length,
+                        childCount: filteredMenuItems.length,
                       ),
                     ),
                   ),
@@ -217,7 +233,7 @@ class RestaurantViewScreen extends StatelessWidget {
     );
   }
 
-  Widget  _buildCircularButton(IconData icon, VoidCallback? onTap, double size) {
+  Widget _buildCircularButton(IconData icon, VoidCallback? onTap, double size) {
     return GestureDetector(
       onTap: onTap,
       child: Container(

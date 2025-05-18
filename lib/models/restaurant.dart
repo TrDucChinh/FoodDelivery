@@ -6,8 +6,10 @@ class Restaurant {
   final double rating;
   final String deliveryFee;
   final String deliveryTime;
+  final String description;
 
   Restaurant({
+
     required this.id,
     required this.name,
     required this.imageUrl,
@@ -15,6 +17,7 @@ class Restaurant {
     required this.rating,
     required this.deliveryFee,
     required this.deliveryTime,
+    required this.description,
   });
 
   factory Restaurant.fromJson(Map<String, dynamic> json) {
@@ -26,6 +29,7 @@ class Restaurant {
       rating: json['rating'] as double,
       deliveryFee: json['deliveryFee'] as String,
       deliveryTime: json['deliveryTime'] as String,
+      description: json['description'] as String,
     );
   }
 }

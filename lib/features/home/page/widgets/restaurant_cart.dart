@@ -12,6 +12,7 @@ class RestaurantCard extends StatelessWidget {
   final double rating;
   final String deliveryFee;
   final String deliveryTime;
+  final String restaurantId;
 
   const RestaurantCard({
     super.key,
@@ -21,13 +22,14 @@ class RestaurantCard extends StatelessWidget {
     required this.rating,
     required this.deliveryFee,
     required this.deliveryTime,
+    required this.restaurantId,
   });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent());
+        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent(restaurantId: restaurantId));
         context.pushNamed('restaurantDetail');
       },
       child: Container(

@@ -5,6 +5,7 @@ class MenuItemCard extends StatelessWidget {
   final String title;
   final String restaurant;
   final String price;
+  final String imageUrl;
   final VoidCallback onAddTap;
   final VoidCallback onTap;
   final double fontSize;
@@ -17,6 +18,7 @@ class MenuItemCard extends StatelessWidget {
     required this.onAddTap,
     required this.onTap,
     required this.fontSize,
+    required this.imageUrl,
   });
 
   @override
@@ -42,12 +44,13 @@ class MenuItemCard extends StatelessWidget {
             // Food Image
             Expanded(
               flex: 4,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColors.imagePlaceholder,
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12),
-                  ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  imageUrl,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                  height: double.infinity,
                 ),
               ),
             ),
@@ -57,7 +60,7 @@ class MenuItemCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(6.0),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Text(
                       title,

@@ -21,7 +21,7 @@ class RestaurantItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent());
+        context.read<RestaurantDetailBloc>().add(LoadRestaurantDetailsEvent( restaurantId: name));
         context.pushNamed('restaurantDetail');
       },
       child: Row(

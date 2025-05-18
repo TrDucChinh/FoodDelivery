@@ -6,7 +6,6 @@ import '../bloc/food_detail_bloc.dart';
 import '../bloc/food_detail_event.dart';
 import '../bloc/food_detail_state.dart';
 import '../page/widgets/cart_section.dart';
-import '../page/widgets/ingredient_item.dart';
 import '../../../models/food.dart';
 
 class FoodDetailScreen extends StatefulWidget {

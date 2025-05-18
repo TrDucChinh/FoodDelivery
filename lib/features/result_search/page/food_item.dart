@@ -190,6 +190,7 @@ class FoodItem extends StatelessWidget {
                                   rating: restaurant.rating,
                                   deliveryFee: restaurant.deliveryFee,
                                   deliveryTime: restaurant.deliveryTime,
+                                  restaurantId: restaurant.id,
                                 );
                               },
                             ),
