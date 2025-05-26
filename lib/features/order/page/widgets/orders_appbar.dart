@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:food_delivery_app/core/routes/app_routers.dart';
 import 'package:food_delivery_app/core/theme/text_styles.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,7 +10,7 @@ class OrdersAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: AppSpacing.headerSpacing),
+      margin: const EdgeInsets.only(bottom: 15),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -41,7 +40,7 @@ class OrdersAppBar extends StatelessWidget {
           size: 20,
         ),
         onPressed: () {
-          context.push(RoutersPath.home);
+          context.pop();
         },
       ),
     );

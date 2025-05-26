@@ -109,7 +109,7 @@ class FoodRepository {
       final QuerySnapshot foodSnapshot = await _firestore
           .collection('foods')
           .where('name', isGreaterThanOrEqualTo: keyword)
-          .where('name', isLessThanOrEqualTo: keyword + '\uf8ff')
+          .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
           .get();
       
       return foodSnapshot.docs.map((doc) {
@@ -137,7 +137,7 @@ class FoodRepository {
       final QuerySnapshot restaurantSnapshot = await _firestore
           .collection('restaurants')
           .where('name', isGreaterThanOrEqualTo: keyword)
-          .where('name', isLessThanOrEqualTo: keyword + '\uf8ff')
+          .where('name', isLessThanOrEqualTo: '$keyword\uf8ff')
           .get();
       
       return restaurantSnapshot.docs.map((doc) {

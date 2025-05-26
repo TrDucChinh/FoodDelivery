@@ -117,7 +117,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             'address': userData['address'] ?? '',
             'avatar': userData['avatar'] ?? '',
           },
-        ));
+        ),);
       }
     } catch (e) {
       emit(HomeError(e.toString()));

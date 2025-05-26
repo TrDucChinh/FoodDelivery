@@ -6,7 +6,7 @@ import 'package:food_delivery_app/features/order/page/bloc/order_state.dart';
 import 'package:food_delivery_app/features/order/page/widgets/order_item.dart';
 import 'package:food_delivery_app/features/order/page/widgets/orders_appbar.dart';
 import 'package:food_delivery_app/core/theme/app_color.dart';
-
+import 'package:food_delivery_app/models/order_model.dart';
 
 class OrdersScreen extends StatelessWidget {
   const OrdersScreen({super.key});
@@ -53,7 +53,6 @@ class OrdersScreenView extends StatelessWidget {
                     }
 
                     if (state is OrderLoaded) {
-                      print('Orders loaded: ${state.orders.length}'); // Debug print
                       if (state.orders.isEmpty) {
                         return const Center(
                           child: Text('No orders yet'),
@@ -64,17 +63,9 @@ class OrdersScreenView extends StatelessWidget {
                         itemCount: state.orders.length,
                         itemBuilder: (context, index) {
                           final order = state.orders[index];
-                          print('Order $index: ${order.toJson()}'); // Debug print
                           return Padding(
                             padding: const EdgeInsets.only(bottom: AppSpacing.itemSpacing),
-                            child: OrderItem(
-                              restaurantName: order.restaurantName,
-                              orderNumber: order.orderNumber,
-                              price: order.price,
-                              date: order.date,
-                              itemCount: order.itemCount,
-                              status: order.status,
-                            ),
+                            child: OrderItem(order: order),
                           );
                         },
                       );

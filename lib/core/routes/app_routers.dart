@@ -11,4 +11,8 @@ class RoutersPath {
   static const String cart = '/cart';
   static const String finishOrder = '/finish-order';
   static const String historyOrder = '/history-order';
+  static const String menu = '/menu';
+  static const String profile = '/profile';
+  static const String editProfile = '/edit-profile';
+  static const String address = '/address';
 }

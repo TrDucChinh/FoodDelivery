@@ -57,7 +57,7 @@ class CartSection extends StatelessWidget {
       onAddToCart();
     } catch (e) {
       print('Error adding to cart: $e');
-      // TODO: Show error message to user
+     
     }
   }
 

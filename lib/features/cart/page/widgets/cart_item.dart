@@ -29,12 +29,13 @@ class CartWidget extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: imageSize,
-            height: imageSize,
-            decoration: BoxDecoration(
-              color: AppColors.whiteOpacity10,
-              borderRadius: BorderRadius.circular(12),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.network(
+              item.imageUrl,
+              width: imageSize,
+              height: imageSize,
+              fit: BoxFit.cover,
             ),
           ),
           const SizedBox(width: 16),

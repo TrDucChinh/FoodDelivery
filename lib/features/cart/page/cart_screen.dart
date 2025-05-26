@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:food_delivery_app/core/theme/app_color.dart';
 import 'package:food_delivery_app/core/theme/text_styles.dart';
+import 'package:food_delivery_app/features/address/destination_screen.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_bloc.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_event.dart';
 import 'package:food_delivery_app/features/cart/page/bloc/cart_state.dart';
@@ -33,7 +34,7 @@ class CartScreenView extends StatefulWidget {
 }
 
 class _CartScreenViewState extends State<CartScreenView> {
-  bool _isEditMode = false;
+  final bool _isEditMode = false;
   final Map<String, int> _localQuantities = {};
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -55,7 +56,7 @@ class _CartScreenViewState extends State<CartScreenView> {
 
   double _calculateTotal(List<CartItem> items) {
     double total = 0;
-    for (var item in items) {
+    for (final item in items) {
       final quantity = _localQuantities[item.id] ?? item.quantity;
       total += item.price * quantity;
     }
@@ -110,7 +111,7 @@ class _CartScreenViewState extends State<CartScreenView> {
           .get();
 
       final batch = _firestore.batch();
-      for (var doc in cartSnapshot.docs) {
+      for (final doc in cartSnapshot.docs) {
         batch.delete(doc.reference);
       }
       await batch.commit();
@@ -227,10 +228,16 @@ class _CartScreenViewState extends State<CartScreenView> {
                         const Text('Cart', style: AppTextStyles.titleCart),
                         const Spacer(),
                         GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              _isEditMode = !_isEditMode;
-                            });
+                          onTap: () async {
+                            final result = await Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const DestinationScreen(),
+                              ),
+                            );
+                            if (result != null && result is String) {
+                              context.read<CartBloc>().add(UpdateDeliveryAddress(result));
+                            }
                           },
                           child: Text(
                             _isEditMode ? 'DONE' : 'EDIT ITEMS',
@@ -300,7 +307,17 @@ class _CartScreenViewState extends State<CartScreenView> {
                               style: AppTextStyles.sectionTitle,
                             ),
                             GestureDetector(
-                              onTap: () {},
+                              onTap: () async {
+                                final result = await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) => const DestinationScreen(),
+                                  ),
+                                );
+                                if (result != null && result is String) {
+                                  context.read<CartBloc>().add(UpdateDeliveryAddress(result));
+                                }
+                              },
                               child: const Text(
                                 'EDIT',
                                 style: TextStyle(

@@ -17,6 +17,7 @@ import 'features/home/bloc/home/home_event.dart';
 import 'features/home/data/restaurant_repository.dart';
 import 'features/result_search/bloc/food_bloc.dart';
 import 'features/result_search/data/food_repository.dart';
+import 'features/location/bloc/location_bloc.dart';
 
 import 'features/restaurant_detail/bloc/restaurant_detail_bloc.dart';
 import 'features/food_detail/bloc/food_detail_bloc.dart';
@@ -72,7 +73,9 @@ class MyApp extends StatelessWidget {
             BlocProvider(
               create: (_) => GreetingBloc(),
             ),
-        
+            BlocProvider(
+              create: (_) => LocationBloc()..add(CheckLocationPermission()),
+            ),
             BlocProvider(
               create: (_) => FoodBloc(
                 repository: context.read<FoodRepository>(),

@@ -1,5 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:food_delivery_app/features/address/destination_screen.dart';
 import 'package:food_delivery_app/features/cart/page/widgets/congratulations.dart';
+import 'package:food_delivery_app/features/menu/personal_info_screen.dart';
+import 'package:food_delivery_app/features/menu/profile_screen.dart';
 import 'package:food_delivery_app/features/order/page/orders_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/auth/page/confirm_send_mail.dart';
@@ -7,6 +10,7 @@ import '../../features/auth/page/forgot_password.dart';
 import '../../features/auth/page/login.dart';
 import '../../features/auth/page/register.dart';
 import '../../features/home/page/home_srceen.dart';
+import '../../features/menu/edit_profile_screen.dart';
 import '../../features/result_search/bloc/food_bloc.dart';
 import '../../features/result_search/bloc/food_event.dart';
 import '../../features/result_search/data/food_repository.dart';
@@ -43,7 +47,6 @@ final router = GoRouter(
       path: RoutersPath.home,
       builder: (context, state) => const HomeScreen(),
     ),
-
     GoRoute(
       path: '/food-search/:query',
       name: 'foodSearch',
@@ -86,6 +89,33 @@ final router = GoRouter(
     GoRoute(
       path: RoutersPath.historyOrder,
       builder: (context, state) => const OrdersScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.menu,
+      builder: (context, state) => ProfileScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.profile,
+      builder: (context, state) => const PersonalInfoScreen(),
+    ),
+    GoRoute(
+      path: RoutersPath.editProfile,
+      builder: (context, state) {
+        // Lấy dữ liệu truyền qua extra
+        final extra = state.extra as Map<String, dynamic>?;
+
+        return EditProfileScreen(
+          name: extra?['name'] ?? '',
+          phone: extra?['phone'] ?? '',
+          bio: extra?['bio'] ?? '',
+          email: extra?['email'] ?? '',
+          photoURL: extra?['photoURL'],
+        );
+      },
+    ),
+    GoRoute(
+      path: RoutersPath.address,
+      builder: (context, state) => const DestinationScreen(),
     ),
   ],
 );

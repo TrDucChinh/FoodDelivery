@@ -103,7 +103,7 @@ class RestaurantDetailBloc
         emit(currentState.copyWith(
           selectedCategoryIndex: event.categoryIndex,
           menuItems: menuItems,
-        ));
+        ),);
       } catch (e) {
         emit(RestaurantDetailError(e.toString()));
       }
@@ -114,7 +114,6 @@ class RestaurantDetailBloc
     AddToCartEvent event,
     Emitter<RestaurantDetailState> emit,
   ) async {
-    // TODO: Implement add to cart functionality
-    // This would typically involve updating a cart state or making an API call
+    
   }
 }

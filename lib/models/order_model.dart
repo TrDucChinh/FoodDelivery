@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'cart_item_model.dart';
 
 class Order extends Equatable {
@@ -36,23 +37,17 @@ class Order extends Equatable {
 
   factory Order.fromCartItems(List<CartItem> items) {
     final now = DateTime.now();
-    final date = '${now.day} ${_getMonthName(now.month)}, ${now.hour}:${now.minute.toString().padLeft(2, '0')}';
     
     return Order(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       restaurantName: items.first.restaurant,
       orderNumber: DateTime.now().millisecondsSinceEpoch.toString().substring(0, 6),
       price: items.fold(0, (sum, item) => sum + (item.price * item.quantity)),
-      date: DateTime.parse(date),
+      date: now,
       itemCount: items.length,
       status: 'Pending',
       items: items.map((item) => item.toJson()).toList(),
     );
-  }
-
-  static String _getMonthName(int month) {
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    return months[month - 1];
   }
 
   Map<String, dynamic> toJson() {
@@ -61,8 +56,8 @@ class Order extends Equatable {
       'restaurantName': restaurantName,
       'orderNumber': orderNumber,
       'price': price,
-      'date': date.toIso8601String(),
-      'itemCount': itemCount.toString().padLeft(2, '0'),
+      'date': Timestamp.fromDate(date),
+      'itemCount': itemCount,
       'status': status,
       'items': items,
     };
@@ -74,10 +69,12 @@ class Order extends Equatable {
       restaurantName: json['restaurantName'] as String,
       orderNumber: json['orderNumber'] as String,
       price: (json['price'] as num).toDouble(),
-      date: DateTime.parse(json['date'] as String),
-      itemCount: int.parse(json['itemCount'] as String),
+      date: (json['date'] as Timestamp).toDate(),
+      itemCount: json['itemCount'] is String 
+          ? int.parse(json['itemCount'] as String)
+          : json['itemCount'] as int,
       status: json['status'] as String,
-      items: json['items'] as List<Map<String, dynamic>>,
+      items: List<Map<String, dynamic>>.from(json['items'] as List),
     );
   }
 } 

@@ -42,3 +42,8 @@ class SyncCartQuantities extends CartEvent {
 
   SyncCartQuantities(this.quantities);
 }
+
+class UpdateDeliveryAddress extends CartEvent {
+  final String address;
+  UpdateDeliveryAddress(this.address);
+}

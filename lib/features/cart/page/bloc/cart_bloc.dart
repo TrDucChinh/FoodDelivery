@@ -1,9 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:http/http.dart' as http;
+import 'dart:convert';
 import '../../../../models/cart_item_model.dart';
 import 'cart_event.dart';
 import 'cart_state.dart';
+import '../../../../core/api.dart';
 
 
 class CartBloc extends Bloc<CartEvent, CartState> {
@@ -19,14 +23,61 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     on<CartItemDecremented>(_onItemDecremented);
     on<CartOrderPlaced>(_onOrderPlaced);
     on<SyncCartQuantities>(_onSyncCartQuantities);
+    on<UpdateDeliveryAddress>((event, emit) {
+      if (state is CartLoaded) {
+        final currentState = state as CartLoaded;
+        emit(CartLoaded(
+          items: currentState.items,
+          deliveryAddress: event.address,
+        ),);
+      }
+    });
+  }
+
+  Future<String> _getCurrentAddress() async {
+    try {
+      // Check location permission
+      LocationPermission permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+        if (permission == LocationPermission.denied) {
+          return _defaultAddress;
+        }
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        return _defaultAddress;
+      }
+
+      // Get current position
+      final position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      // Get address from coordinates using Goong API
+      final url = 'https://rsapi.goong.io/Geocode?latlng=${position.latitude},${position.longitude}&api_key=$goongApiKey';
+      final response = await http.get(Uri.parse(url));
+      
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        if (data['results'] != null && data['results'].isNotEmpty) {
+          return data['results'][0]['formatted_address'] ?? _defaultAddress;
+        }
+      }
+      return _defaultAddress;
+    } catch (e) {
+      return _defaultAddress;
+    }
   }
 
   Future<void> _onStarted(CartStarted event, Emitter<CartState> emit) async {
-    // emit(CartLoading());
+    emit(CartLoading());
     try {
       final currentUser = _auth.currentUser;
+      final currentAddress = await _getCurrentAddress();
+
       if (currentUser == null) {
-        emit(CartLoaded(items: [], deliveryAddress: _defaultAddress));
+        emit(CartLoaded(items: [], deliveryAddress: currentAddress));
         return;
       }
 
@@ -50,12 +101,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         );
       }).toList();
 
-      emit(
-        CartLoaded(
-          items: items,
-          deliveryAddress: _defaultAddress,
-        ),
-      );
+      emit(CartLoaded(items: items, deliveryAddress: currentAddress));
     } catch (e) {
       emit(CartError(message: e.toString()));
     }
@@ -97,8 +143,28 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         });
       }
 
-      // Fetch updated cart
-      add(CartStarted());
+      // Update state immediately
+      if (state is CartLoaded) {
+        final currentState = state as CartLoaded;
+        final updatedItems = List<CartItem>.from(currentState.items);
+        final existingItemIndex = updatedItems.indexWhere((item) => item.id == event.item.id);
+        
+        if (existingItemIndex != -1) {
+          final existingItem = updatedItems[existingItemIndex];
+          updatedItems[existingItemIndex] = existingItem.copyWith(
+            quantity: existingItem.quantity + event.item.quantity,
+          );
+        } else {
+          updatedItems.add(event.item);
+        }
+        
+        emit(CartLoaded(
+          items: updatedItems,
+          deliveryAddress: currentState.deliveryAddress,
+        ),);
+      } else {
+        add(CartStarted());
+      }
     } catch (e) {
       emit(CartError(message: e.toString()));
     }
@@ -118,8 +184,17 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           .doc(event.itemId)
           .delete();
 
-      // Fetch updated cart
-      add(CartStarted());
+      // Update state immediately
+      if (state is CartLoaded) {
+        final currentState = state as CartLoaded;
+        final updatedItems = currentState.items.where((item) => item.id != event.itemId).toList();
+        emit(CartLoaded(
+          items: updatedItems,
+          deliveryAddress: currentState.deliveryAddress,
+        ),);
+      } else {
+        add(CartStarted());
+      }
     } catch (e) {
       emit(CartError(message: e.toString()));
     }
@@ -145,10 +220,23 @@ class CartBloc extends Bloc<CartEvent, CartState> {
         await cartRef.update({
           'quantity': currentQuantity + 1,
         });
-      }
 
-      // Fetch updated cart
-      add(CartStarted());
+        // Update state immediately
+        if (state is CartLoaded) {
+          final currentState = state as CartLoaded;
+          final updatedItems = currentState.items.map((item) {
+            if (item.id == event.itemId) {
+              return item.copyWith(quantity: item.quantity + 1);
+            }
+            return item;
+          }).toList();
+          
+          emit(CartLoaded(
+            items: updatedItems,
+            deliveryAddress: currentState.deliveryAddress,
+          ),);
+        }
+      }
     } catch (e) {
       emit(CartError(message: e.toString()));
     }
@@ -176,13 +264,27 @@ class CartBloc extends Bloc<CartEvent, CartState> {
           await cartRef.update({
             'quantity': currentQuantity - 1,
           });
+
+          // Update state immediately
+          if (state is CartLoaded) {
+            final currentState = state as CartLoaded;
+            final updatedItems = currentState.items.map((item) {
+              if (item.id == event.itemId) {
+                return item.copyWith(quantity: item.quantity - 1);
+              }
+              return item;
+            }).toList();
+            
+            emit(CartLoaded(
+              items: updatedItems,
+              deliveryAddress: currentState.deliveryAddress,
+            ),);
+          }
         } else {
           await cartRef.delete();
+          add(CartItemRemoved(event.itemId));
         }
       }
-
-      // Fetch updated cart
-      add(CartStarted());
     } catch (e) {
       emit(CartError(message: e.toString()));
     }
@@ -198,7 +300,6 @@ class CartBloc extends Bloc<CartEvent, CartState> {
       if (state is CartLoaded) {
         final currentState = state as CartLoaded;
         
-
         final cartSnapshot = await _firestore
             .collection('users')
             .doc(currentUser.uid)
@@ -206,20 +307,16 @@ class CartBloc extends Bloc<CartEvent, CartState> {
             .get();
 
         final batch = _firestore.batch();
-        for (var doc in cartSnapshot.docs) {
+        for (final doc in cartSnapshot.docs) {
           batch.delete(doc.reference);
         }
         await batch.commit();
 
-        // Emit empty cart state
-        emit(
-          CartLoaded(
-            items: [],
-            deliveryAddress: currentState.deliveryAddress,
-          ),
-        );
-
-    
+        // Emit empty cart state immediately
+        emit(CartLoaded(
+          items: [],
+          deliveryAddress: currentState.deliveryAddress,
+        ),);
       }
     } catch (e) {
       emit(CartError(message: e.toString()));
@@ -235,7 +332,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
       final batch = _firestore.batch();
       
-      for (var entry in event.quantities.entries) {
+      for (final entry in event.quantities.entries) {
         final cartRef = _firestore
             .collection('users')
             .doc(currentUser.uid)
@@ -247,8 +344,24 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
       await batch.commit();
       
-      // Fetch updated cart
-      add(CartStarted());
+      // Update state immediately
+      if (state is CartLoaded) {
+        final currentState = state as CartLoaded;
+        final updatedItems = currentState.items.map((item) {
+          final newQuantity = event.quantities[item.id];
+          if (newQuantity != null) {
+            return item.copyWith(quantity: newQuantity);
+          }
+          return item;
+        }).toList();
+        
+        emit(CartLoaded(
+          items: updatedItems,
+          deliveryAddress: currentState.deliveryAddress,
+        ),);
+      } else {
+        add(CartStarted());
+      }
     } catch (e) {
       emit(CartError(message: e.toString()));
     }

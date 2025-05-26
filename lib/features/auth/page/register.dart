@@ -247,7 +247,7 @@ class _RegisterPageState extends State<RegisterPage> {
                           height: 24,
                         ),
                         CustomSpanText(
-                            firstText: 'CONFIRM PASSWORD ', secondText: '*'),
+                            firstText: 'CONFIRM PASSWORD ', secondText: '*',),
                         SizedBox(
                           height: 8,
                         ),
